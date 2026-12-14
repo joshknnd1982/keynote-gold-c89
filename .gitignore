@@ -4,3 +4,6 @@ __pycache__/
 
 # SAPI 5 engine, voice manager and installer outputs
 sapi/installer/out/
+
+# NVDA add-on: the engine library is built, not kept
+/nvda/addon/synthDrivers/keynote/lib/

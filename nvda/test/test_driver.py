@@ -1,41 +1,112 @@
-"""Tests of the Keynote Gold NVDA driver against stand-in NVDA modules
-(fakenvda/) and the real engine, built as a shared library (run.sh)."""
+"""Tests of the Keynote Gold driver for NVDA: the real driver code and the real engine,
+with stand-ins for NVDA's modules (fakenvda/). Build the add-on first
+(nvda/build_addon.sh puts the engine library in place).
+
+    python nvda/test/test_driver.py
+"""
 import array
 import ctypes
 import os
 import random
-import re
 import sys
-import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "fakenvda"))
-sys.path.insert(0, os.path.join(HERE, "build"))
+sys.path.insert(0, os.path.join(HERE, "..", "addon", "synthDrivers"))
 
-import nvwave  # noqa: E402
+import config  # noqa: E402
+import nvwave  # noqa: E402, F401
 from logHandler import log  # noqa: E402
 from synthDriverHandler import synthIndexReached, synthDoneSpeaking  # noqa: E402
 from speech.commands import (  # noqa: E402
-	IndexCommand, CharacterModeCommand, BreakCommand, PitchCommand, RateCommand, LangChangeCommand, _Prosody)
+	IndexCommand,
+	CharacterModeCommand,
+	BreakCommand,
+	PitchCommand,
+	RateCommand,
+	VolumeCommand,
+	LangChangeCommand,
+	BaseProsodyCommand,
+)
 import keynote  # noqa: E402
 
+RATE = keynote.SAMPLE_RATE
+CHECKS = [0]
 FAILS = []
 
 
 def check(cond, msg):
+	CHECKS[0] += 1
 	if not cond:
 		FAILS.append(msg)
-		print("FAIL", msg)
+		print("FAIL:", msg)
+	return cond
 
 
-# --- direct access to the engine DLL -----------------------------------------
-dll = keynote._loadDll()
-H = dll.knv_open()
+def ms(nbytes):
+	return nbytes * 1000.0 / 2 / RATE
 
 
-def direct(text, lang=0, volume=100):
-	"""(audio bytes, [(mark, byte position)]) for engine text"""
+def peak(audio):
+	a = array.array("h", audio)
+	return max(abs(v) for v in a) if a else 0
+
+
+# ---- the driver under test ---------------------------------------------------------------------
+
+events = []
+synth = None
+
+
+def onIndex(synth=None, index=None):
+	p = synth._player
+	events.append(("index", index, p.firing if p.firing is not None else len(p.allFed), time.perf_counter()))
+
+
+def onDone(synth=None):
+	events.append(("done", None, len(synth._player.allFed), time.perf_counter()))
+
+
+synthIndexReached.register(onIndex)
+synthDoneSpeaking.register(onDone)
+
+
+def newSynth():
+	global synth
+	synth = keynote.SynthDriver()
+	synth.initSettings()
+	BaseProsodyCommand.synth = synth
+	return synth
+
+
+def run(seq, timeout=60):
+	"""speak seq and wait for synthDoneSpeaking: (audio, [(kind, index, byte position)])"""
+	del events[:]
+	p = synth._player
+	start = len(p.allFed)
+	synth.speak(seq)
+	t = time.time()
+	while not (events and events[-1][0] == "done"):
+		if time.time() - t > timeout:
+			check(False, "no synthDoneSpeaking for %r" % (seq[:3],))
+			break
+		time.sleep(0.001)
+	time.sleep(0.005)
+	return bytes(p.allFed[start:]), [(e[0], e[1], e[2] - start) for e in events]
+
+
+_direct = None
+
+
+def direct(steps, lang=0, speedPercent=50, pitchPercent=50, maxPause=-1):
+	"""the same utterance straight from the engine library: (audio, [(mark, byte position)]).
+	The engine repeats itself to the sample, so one engine serves all comparisons."""
+	global _direct
+	dll = keynote._loadDll()
+	if _direct is None:
+		_direct = dll.kgd_open()
+	h = _direct
 	audio = bytearray()
 	marks = []
 
@@ -45,387 +116,386 @@ def direct(text, lang=0, volume=100):
 		else:
 			marks.append((mark, len(audio)))
 		return 0
+
 	c = keynote.AUDIO_CALLBACK(cb)
-	if isinstance(text, str):
-		text = text.encode("cp437")
-	rc = dll.knv_speak(H, text, lang, volume, c, None)
-	assert rc == 0, rc
+	dll.kgd_config(h, keynote.CFG_TRIM_START, 1)
+	dll.kgd_config(h, keynote.CFG_END_PAUSE_MS, keynote.END_PAUSE_MS)
+	dll.kgd_config(h, keynote.CFG_MAX_PAUSE_MS, maxPause)
+	dll.kgd_config(h, keynote.CFG_GROUP_NUMBERS, 0)
+	dll.kgd_config(h, keynote.CFG_RAW_COMMANDS, 0)
+	dll.kgd_config(h, keynote.CFG_JOIN, 0)
+	dll.kgd_set_volume(h, 100)
+	for param, value in (
+		(keynote.KGD_LANGUAGE, lang),
+		(keynote.KGD_SPEED, dll.kgd_percent_to_speed(speedPercent)),
+		(keynote.KGD_PITCH, dll.kgd_percent_to_pitch(pitchPercent)),
+		(keynote.KGD_INFLECTION, dll.kgd_percent_to_inflection(50)),
+		(keynote.KGD_HEAD, 1),
+		(keynote.KGD_EXCITATION, 3),
+		(keynote.KGD_UNVOICED, dll.kgd_percent_to_unvoiced(50)),
+		(keynote.KGD_SPELL, 0),
+		(keynote.KGD_ABBREV, 1),
+		(keynote.KGD_PHRASE, 1),
+	):
+		assert dll.kgd_set(h, param, value) == 0
+	assert dll.kgd_begin(h, c, None) == 0
+	for step in steps:
+		if isinstance(step, str):
+			data = step.encode("utf-8")
+			assert dll.kgd_text(h, data, len(data)) == 0
+		elif isinstance(step, tuple):
+			assert dll.kgd_set(h, step[0], step[1]) == 0
+		else:
+			assert dll.kgd_mark(h, step) == 0
+	assert dll.kgd_end(h) == 0
 	return bytes(audio), marks
 
 
-# --- driver harness -----------------------------------------------------------
-events = []
-evLock = threading.Lock()
+# ---- tests ---------------------------------------------------------------------------------------
 
 
-def onIndex(synth=None, index=None):
-	with evLock:
-		events.append(("index", index, len(synth._player.played)))
+def test_load():
+	check(keynote.SynthDriver.check(), "check() says the engine is there")
+	newSynth()
+	voices = synth.availableVoices
+	check(list(voices) == ["english", "spanish", "french", "german", "italian", "dutch"], "the six voices: %s" % list(voices))
+	check(voices["german"].language == "de" and synth.language == "en", "language codes of the voices")
+	for setting in synth.supportedSettings:
+		check(hasattr(synth, setting.id), "the driver has the setting %s" % setting.id)
+	for settingId in ("headsize", "excitation", "sentencepause"):
+		choices = synth.availableChoices(settingId)
+		check(getattr(synth, settingId) in choices, "%s: its value is one of its choices" % settingId)
+	ids = [s.id for s in synth.supportedSettings]
+	check(len(ids) == len(set(ids)), "setting ids are unique")
+	# the ids of version 1.0 of the add-on are still there: saved settings stay valid
+	for old in ("voice", "rate", "pitch", "inflection", "volume", "headsize", "excitation", "unvoicedVolume",
+				"abbreviations", "phrasePrediction", "numberProcessing", "embeddedCommands"):
+		check(old in ids, "setting %s of version 1.0 is kept" % old)
+	keys = [s.displayNameWithAccelerator.split("&")[1][0].lower() for s in synth.supportedSettings]
+	check(len(keys) == len(set(keys)), "access keys of the settings are unique: %s" % keys)
 
 
-def onDone(synth=None):
-	with evLock:
-		events.append(("done", None, len(synth._player.played)))
+def test_exact():
+	"""what reaches the player is the engine's audio, whole and in order, with the
+	indexes at the engine's mark positions"""
+	steps = ["Hello world. ", 0, "This is a test of the index marks. ", 1, "The end.", 2]
+	want, marks = direct(steps)
+	seq = [IndexCommand(10 + s) if isinstance(s, int) else s for s in steps]
+	got, ev = run(seq)
+	check(len(got) > RATE, "audio is produced: %.0f ms" % ms(len(got)))
+	check(got == want, "the audio equals the engine's own, byte for byte (%d and %d bytes)" % (len(got), len(want)))
+	check(
+		[(k, i) for k, i, _p in ev] == [("index", 10), ("index", 11), ("index", 12), ("done", None)],
+		"indexes and done arrive in order: %s" % [(k, i) for k, i, _p in ev],
+	)
+	check(
+		[p for k, _i, p in ev if k == "index"] == [p for _m, p in marks],
+		"each index is reported at the end of the audio before it: %s, engine %s"
+		% ([p for k, _i, p in ev if k == "index"], [p for _m, p in marks]),
+	)
+	check(marks[0][1] > 0 and marks[1][1] > marks[0][1], "the marks are inside the speech")
+	# and again: this engine repeats itself to the sample
+	again, _ = run(seq)
+	check(again == want, "the same text gives the same audio again")
+	for i, voice in enumerate(synth.availableVoices):
+		synth.voice = voice
+		got, ev = run(["1 2 3. ", IndexCommand(1)])
+		want, _marks = direct(["1 2 3. ", 0], lang=i)
+		check(got == want and peak(got) > 1000, "voice %s: audio equals the engine's" % voice)
+	synth.voice = "english"
 
 
-synthIndexReached.register(onIndex)
-synthDoneSpeaking.register(onDone)
-
-synth = keynote.SynthDriver()
-synth.loadSettings()
-_Prosody.synth = synth
-
-
-def run(seq, timeout=60):
-	"""speak seq, wait for synthDoneSpeaking; returns (audio, events)"""
-	with evLock:
-		del events[:]
-	start = len(synth._player.played)
-	synth.speak(seq)
-	t = time.time()
-	while time.time() - t < timeout:
-		with evLock:
-			if events and events[-1][0] == "done":
-				break
-		time.sleep(0.005)
-	else:
-		check(False, "no synthDoneSpeaking for %r" % (seq[:3],))
-	time.sleep(0.02)
-	with evLock:
-		ev = [(k, i, p - start) for k, i, p in events]
-	return bytes(synth._player.played[start:]), ev
-
-
-def utterances(seq):
-	"""the engine utterances the driver builds for a sequence"""
-	captured = []
-	q = synth._queue
-	synth._queue = type("Q", (), {"put": lambda self, job: captured.append(job)})()
-	try:
-		synth.speak(seq)
-	finally:
-		synth._queue = q
-	items = captured[0][0]
-	utts = [it[1] for it in items if it[0] == "utt"]
-	return utts, items
-
-
-def utteranceText(seq):
-	utts, items = utterances(seq)
-	return [u.text() for u in utts], items
-
-
-def nonzero(audio):
-	return [v for v in array.array("h", audio) if v]
-
-
-def stripMarks(t):
-	return re.sub(r"\[i\d+\]", "", t)
-
-
-SAY_ALL = [
-	"The quick brown fox jumps over the lazy dog.",
-	"It was the best of times, it was the worst of times,",
-	"it was the age of wisdom, it was the age of foolishness.",
-	"Chapter 2",
-	"On the 3rd of March 1995, Dr. Smith paid $42.50 for 3 books.",
-	"(Quoted) \"text\" with - dashes - and; semicolons: here",
-	"Email me at someone@example.com or call 555-1234.",
-	"Last line without punctuation",
-]
-
-
-def test_basic():
-	audio, ev = run(["Hello world."])
-	check(len(audio) > 11025, "basic: audio produced (%d bytes)" % len(audio))
-	check([e[0] for e in ev] == ["done"], "basic: one done notification: %r" % ev)
-	texts, _items = utteranceText(["Hello world."])
-	check(len(texts) == 1 and texts[0].endswith("Hello world. ~|"), "basic: text ends with ~|: %r" % texts)
-	check(texts[0].startswith("[r0][e3][v1][f80][h0][u0][n10,0][~1,0]"), "basic: default prefix: %r" % texts)
-	ref, _m = direct(texts[0])
-	check(audio == ref, "basic: driver audio equals engine audio for its text")
-
-
-def test_say_all():
-	seq = []
-	for i, line in enumerate(SAY_ALL):
-		seq.append(line)
-		seq.append(IndexCommand(100 + i))
-	texts, items = utteranceText(seq)
-	check(len(texts) == 1, "say all: one utterance (%d)" % len(texts))
-	audio, ev = run(seq)
-	idx = [e for e in ev if e[0] == "index"]
-	check([e[1] for e in idx] == [100 + i for i in range(len(SAY_ALL))],
-		"say all: all indexes in order: %r" % [e[1] for e in idx])
-	check(ev[-1][0] == "done", "say all: done last")
-	ref, marks = direct(texts[0])
-	check(audio == ref, "say all: audio equals engine audio of the utterance")
-	ours = [m for m in marks if m[0] >= keynote.FIRST_MARK]
-	check([m[0] for m in ours] == list(range(2, 2 + len(SAY_ALL) - 1)), "say all: engine marks in order %r" % marks)
-	for (k, pos), e in zip(ours, idx):
-		check(e[2] >= pos, "say all: index %d fired at %d before its audio position %d" % (e[1], e[2], pos))
-	check(idx[-1][2] == len(audio), "say all: last index after all audio")
-	# The original engine lengthens some pauses slightly (by whole frames of
-	# exact-zero samples) when several marks are queued; the speech itself is
-	# unchanged.  (Verified to be the original engine's behaviour, too.)
-	plain, _ = direct(stripMarks(texts[0]))
-	check(nonzero(plain) == nonzero(ref), "say all: marks do not change the speech")
-	check(abs(len(plain) - len(ref)) <= 4096, "say all: marks add little silence (%d bytes)" % (len(ref) - len(plain)))
-
-
-def test_mark_positions():
-	"""marks come out exactly where the next word starts"""
-	text = "[r0][e3][v1][f80][h0][u0][n10,0][~1,0] First sentence here. [i2]Second sentence follows. [i3]Third. ~|"
-	audio, marks = direct(text)
-	s = array.array("h", audio)
-	for k, pos in marks:
-		if k < 2:
-			continue
-		p = pos // 2
-		before = max(abs(v) for v in s[max(0, p - 200):p])
-		after = max(abs(v) for v in s[p:p + 2000])
-		check(before < 50 and after > 1000, "positions: mark %d at the onset of speech (%d / %d)" % (k, before, after))
-	check([m[0] for m in marks if m[0] >= 2] == [2, 3], "positions: marks %r" % marks)
-
-
-def test_index_positions():
-	seq = [IndexCommand(1), "First part,", IndexCommand(2), ", ", IndexCommand(3), "second part", IndexCommand(4)]
-	texts, items = utteranceText(seq)
-	check(items[0] == ("index", 1), "positions: leading index before the utterance: %r" % (items[0],))
-	check(texts[0].count("[i") == 1, "positions: indexes 2 and 3 share one mark: %r" % texts)
-	check(items[-1] == ("index", 4), "positions: trailing index after the utterance")
-	audio, ev = run(seq)
-	check([e[1] for e in ev if e[0] == "index"] == [1, 2, 3, 4], "positions: order %r" % ev)
-	first = [e for e in ev if e[1] == 1][0]
-	check(first[2] <= 8, "positions: index 1 before any audio (%d)" % first[2])
-	two = [e for e in ev if e[1] == 2][0]
-	check(0 < two[2] < len(audio), "positions: index 2 inside the audio")
-	audio, ev = run([IndexCommand(7), IndexCommand(8)])
-	check([e[1] for e in ev if e[0] == "index"] == [7, 8] and ev[-1][0] == "done", "positions: index-only sequence")
-	audio, ev = run([" ", ",", IndexCommand(9)])
-	check([e[1] for e in ev if e[0] == "index"] == [9] and ev[-1][0] == "done", "positions: punctuation-only text")
-
-
-def test_many_indexes():
-	"""more indexes than mark values in one sequence"""
+def test_indexes():
+	_audio, ev = run([IndexCommand(1), "One. ", IndexCommand(2)])
+	check([(k, i) for k, i, _p in ev] == [("index", 1), ("index", 2), ("done", None)], "index before the text: %s" % ev)
+	check(ev[0][2] == 0, "the index before the text is at position 0")
+	audio, ev = run([IndexCommand(5), IndexCommand(6)])
+	check([(k, i) for k, i, _p in ev] == [("index", 5), ("index", 6), ("done", None)], "indexes without text: %s" % ev)
+	check(len(audio) == 0, "no audio without text")
+	audio, ev = run([])
+	check([e[0] for e in ev] == ["done"], "an empty sequence is done at once")
+	audio, ev = run(["   "])
+	check([e[0] for e in ev] == ["done"], "blanks only: done")
+	audio, ev = run(["...", IndexCommand(9)])
+	check([(k, i) for k, i, _p in ev] == [("index", 9), ("done", None)], "punctuation only: the index still arrives")
+	# more indexes than the engine's own one-byte marks could count
 	seq = []
 	for i in range(300):
-		seq += ["w%d" % i, IndexCommand(1000 + i)]
-	utts, items = utterances(seq)
-	check(len(utts) == 2, "many: split into two utterances (%d)" % len(utts))
+		seq += ["word%d " % i, IndexCommand(1000 + i)]
 	audio, ev = run(seq)
-	got = [e[1] for e in ev if e[0] == "index"]
-	check(got == [1000 + i for i in range(300)], "many: all 300 indexes in order (%d, first %r)" % (len(got), got[:3]))
+	got = [i for k, i, _p in ev if k == "index"]
+	check(got == list(range(1000, 1300)), "300 indexes in order (%d)" % len(got))
+	pos = [p for k, _i, p in ev if k == "index"]
+	check(pos == sorted(pos) and pos[-1] <= len(audio), "their positions rise")
 
 
-def test_voices():
-	voices = synth.availableVoices
-	check(list(voices) == ["english", "spanish", "french", "german", "italian", "dutch"], "voices: %r" % list(voices))
-	check(voices["german"].language == "de", "voices: language code")
-	text = "Guten Tag, wie geht es Ihnen?"
-	auds = {}
-	for v in voices:
-		synth.voice = v
-		check(synth.voice == v and synth.language == voices[v].language, "voices: set %s" % v)
-		auds[v], _ = run([text])
-		ref, _ = direct(utteranceText([text])[0][0], keynote._LANG_INDEX[v])
-		check(auds[v] == ref, "voices: %s audio equals engine audio" % v)
-	check(len(set(auds.values())) == 6, "voices: six different voices")
-	synth.voice = "klingon"
-	check(synth.voice == "dutch", "voices: invalid voice ignored")
-	synth.voice = "english"
+def test_queue():
+	del events[:]
+	p = synth._player
+	start = len(p.allFed)
+	synth.speak(["First sentence. ", IndexCommand(1)])
+	synth.speak(["Second sentence. ", IndexCommand(2)])
+	synth.speak(["Third. ", IndexCommand(3)])
+	t = time.time()
+	while len([e for e in events if e[0] == "done"]) < 3 and time.time() - t < 30:
+		time.sleep(0.001)
+	kinds = [(e[0], e[1]) for e in events]
+	check(
+		kinds == [("index", 1), ("done", None), ("index", 2), ("done", None), ("index", 3), ("done", None)],
+		"three queued utterances: %s" % kinds,
+	)
+	check(len(p.allFed) - start > RATE, "all three were spoken")
 
 
-def test_lang_change():
-	seq = ["Hello.", LangChangeCommand("fr_FR"), "Bonjour.", LangChangeCommand("de"), "Guten Tag.",
-		LangChangeCommand(None), "Back.", LangChangeCommand("ja"), "Unknown."]
-	utts, items = utterances(seq)
-	check([u.lang for u in utts] == ["english", "french", "german", "english"], "langchange: %r" % [u.lang for u in utts])
-	audio, ev = run(seq)
-	check(ev[-1][0] == "done" and len(audio) > 0, "langchange: speaks")
-	synth.voice = "spanish"
-	utts, items = utterances(["Hola.", LangChangeCommand(None), "Otra."])
-	check([u.lang for u in utts] == ["spanish"], "langchange: None returns to the voice")
-	synth.voice = "english"
+def test_latency():
+	p = synth._player
+	times = []
+	for text in ("a", "Hello.", "The quick brown fox jumps over the lazy dog. " * 4):
+		for _ in range(5):
+			synth.cancel()
+			n = len(p.log)
+			t = time.perf_counter()
+			synth.speak([text])
+			while not any(e[0] == "feed" and e[1] for e in p.log[n:]):
+				if time.perf_counter() - t > 5:
+					break
+				time.sleep(0.0001)
+			times.append(time.perf_counter() - t)
+			tw = time.time()
+			while not (events and events[-1][0] == "done") and time.time() - tw < 20:
+				time.sleep(0.001)
+	times.sort()
+	check(times[-1] < 0.1, "first audio soon after speak: worst %.1f ms" % (times[-1] * 1000))
+	print("  first audio after speak: median %.1f ms, worst %.1f ms" % (times[len(times) // 2] * 1000, times[-1] * 1000))
 
 
 def test_cancel():
-	long = " ".join(SAY_ALL * 6)
-	seq = []
-	for i in range(30):
-		seq += [long[i * 40:(i + 1) * 40], IndexCommand(i)]
-	with evLock:
+	p = synth._player
+	text = "This is a long sentence that keeps the engine busy for quite a while. " * 30
+	random.seed(1)
+	worst = 0.0
+	late = 0
+	restart = []
+	for i in range(80):
 		del events[:]
-	synth.speak(seq)
-	time.sleep(0.05)
+		synth.speak([text, IndexCommand(7), text])
+		time.sleep(random.uniform(0, 0.012))
+		t = time.perf_counter()
+		synth.cancel()
+		worst = max(worst, time.perf_counter() - t)
+		n = len(p.log)
+		nEvents = len(events)
+		if i % 2:
+			synth.speak(["Next."])
+			while not any(e[0] == "feed" and e[1] for e in p.log[n:]):
+				if time.perf_counter() - t > 5:
+					break
+				time.sleep(0.0002)
+			restart.append(time.perf_counter() - t)
+			tw = time.time()
+			while not (events and events[-1][0] == "done") and time.time() - tw < 10:
+				time.sleep(0.001)
+			check(events and events[-1][0] == "done", "speech after a cancel finishes")
+			check(not any(e[0] == "index" for e in events[nEvents:]), "no index of cancelled speech arrives later")
+			lastStop = max(j for j, e in enumerate(p.log) if e[0] == "stop")
+			fed = b"".join(e[1] for e in p.log[lastStop + 1 :] if e[0] == "feed")
+			if fed != NEXT:
+				late += 1
+		else:
+			time.sleep(0.01)
+			if any(e[0] == "feed" for e in p.log[n:]):
+				late += 1
+			check(len(events) == nEvents, "no index or done after cancel")
+			check(p.waiting() == 0, "nothing waits in the player after cancel")
+	check(late == 0, "after a cancel the player gets the new speech and nothing else (%d times not)" % late)
+	check(worst < 0.05, "cancel returns fast: worst %.2f ms" % (worst * 1000))
+	restart.sort()
+	check(restart[-1] < 0.25, "new speech starts soon after a cancel: worst %.1f ms" % (restart[-1] * 1000))
+	print(
+		"  cancel: worst %.2f ms; first audio of new speech after a cancel: median %.1f ms, worst %.1f ms"
+		% (worst * 1000, restart[len(restart) // 2] * 1000, restart[-1] * 1000),
+	)
 	synth.cancel()
-	time.sleep(0.05)
-	with evLock:
-		n = len(events)
-		done = [e for e in events if e[0] == "done"]
-	check(not done, "cancel: no done notification after cancel")
-	time.sleep(0.3)
-	with evLock:
-		check(len(events) == n, "cancel: no events after cancel (%d -> %d)" % (n, len(events)))
-	audio, ev = run(["After cancel.", IndexCommand(5)])
-	check([e[1] for e in ev if e[0] == "index"] == [5] and len(audio) > 0, "cancel: speech works afterwards %r" % ev)
+	synth.cancel()
+	audio, ev = run(["Next."])
+	check(audio == NEXT and ev[-1][0] == "done", "speech is unchanged after cancels with nothing speaking")
+
+
+def test_prosody():
+	dll = keynote._loadDll()
+	text = "The quick brown fox jumps over the lazy dog."
+	base, _ = run([text])
+	synth.rate = 80
+	fast, _ = run([text])
+	check(fast == direct([text], speedPercent=80)[0], "rate 80: audio equals the engine's at that speed")
+	synth.rate = 20
+	slow, _ = run([text])
+	synth.rate = 50
+	check(len(fast) < len(base) * 0.75 < len(slow) * 0.75, "rate: %.0f, %.0f, %.0f ms" % (ms(len(slow)), ms(len(base)), ms(len(fast))))
+	mixed, _ = run([RateCommand(offset=30), text, RateCommand()])
+	check(mixed == fast, "RateCommand gives the same audio as the rate setting")
+	synth.pitch = 80
+	high, _ = run([text])
+	check(high == direct([text], pitchPercent=80)[0], "pitch 80: audio equals the engine's at that pitch")
+	synth.pitch = 50
+	want, _ = direct(
+		[(keynote.KGD_PITCH, dll.kgd_percent_to_pitch(80)), "A", (keynote.KGD_PITCH, dll.kgd_percent_to_pitch(50)), " b"],
+	)
+	capital, _ = run([PitchCommand(offset=30), "A", PitchCommand(), " b"])
+	check(capital == want, "PitchCommand around a capital letter: the engine's pitch changes there and back")
+	for name, value in (("inflection", 0), ("headsize", "3"), ("excitation", "6"), ("unvoicedVolume", 90)):
+		old = getattr(synth, name)
+		setattr(synth, name, value)
+		changed, _ = run([text])
+		setattr(synth, name, old)
+		check(changed != base and peak(changed) > 1000, "%s changes the voice" % name)
+	back, _ = run([text])
+	check(back == base, "with the settings back, the audio is the same as before")
+	synth.volume = 50
+	quiet, _ = run([text])
+	synth.volume = 100
+	check(0.4 < peak(quiet) / float(peak(base)) < 0.6, "volume 50 halves the level: %d and %d" % (peak(quiet), peak(base)))
+	two, ev = run(["One two three four. ", VolumeCommand(multiplier=0.25), IndexCommand(1), "One two three four."])
+	cut = [p for k, _i, p in ev if k == "index"][0]
+	check(
+		peak(two[cut:]) < peak(two[:cut]) * 0.4,
+		"VolumeCommand: the level after it is %d, before it %d" % (peak(two[cut:]), peak(two[:cut])),
+	)
+	after, _ = run(["One two three four."])
+	check(peak(after) > peak(two[:cut]) * 0.8, "the next utterance is at full volume again")
 
 
 def test_commands():
-	synth.pitch = 50
-	texts, _ = utteranceText([PitchCommand(offset=30), "A", PitchCommand(), " is a letter."])
-	t = texts[0]
-	check(t.startswith("[r") and "[f%d]" % keynote._pitchToHz(80) in t.split(" A ")[0]
-		and "[f%d]" % keynote._pitchToHz(50) in t.split(" A ")[1] and t.count("[f") == 2,
-		"commands: capital pitch: %r" % t)
-	texts, _ = utteranceText(["Letter", PitchCommand(offset=30), "B"])
-	check(texts[0].count("[f") == 2 and texts[0].index("[f184]") > texts[0].index("Letter"),
-		"commands: pitch change inline: %r" % texts)
-	texts, _ = utteranceText([CharacterModeCommand(True), "ab", CharacterModeCommand(False), " word"])
-	check("[n1,1]" in texts[0] and "[n1,0]" in texts[0], "commands: character mode: %r" % texts)
-	texts, _ = utteranceText([CharacterModeCommand(True), "x"])
-	check("[n1,1]" in texts[0].split("x")[0], "commands: character mode at start goes into the prefix")
-	audio1, _ = run([CharacterModeCommand(True), "ab"])
-	audio2, _ = run(["ab"])
-	check(audio1 != audio2 and len(audio1) > len(audio2), "commands: character mode spells")
-	texts, items = utteranceText(["one", BreakCommand(250), "two"])
-	check([i[0] for i in items] == ["utt", "break", "utt"], "commands: break splits: %r" % items)
-	audio, ev = run(["one", BreakCommand(250), "two"])
-	check(ev[-1][0] == "done", "commands: break speaks")
-	synth.rate = 50
-	texts, _ = utteranceText([RateCommand(offset=40), "fast", RateCommand(), " normal"])
-	check(texts[0].count("[r") == 2 and " [r0] " in texts[0], "commands: rate inline: %r" % texts)
+	word, _ = run(["strength"])
+	spelled, _ = run([CharacterModeCommand(True), "strength", CharacterModeCommand(False)])
+	check(len(spelled) > len(word) * 1.3, "character mode spells: %.0f ms, the word %.0f ms" % (ms(len(spelled)), ms(len(word))))
+	want, _ = direct([(keynote.KGD_SPELL, 1), "strength", (keynote.KGD_SPELL, 0)])
+	check(spelled == want, "character mode: audio equals the engine's own spelling")
+	mixed, ev = run(["Before. ", CharacterModeCommand(True), "xyz", IndexCommand(3), CharacterModeCommand(False), " After."])
+	check([(k, i) for k, i, _p in ev] == [("index", 3), ("done", None)], "character mode in the middle: %s" % ev)
+	check(len(mixed) > len(spelled), "text before and after the spelled part is spoken")
+	after, _ = run(["strength"])
+	check(after == word, "character mode does not stay on")
+	plain, _ = run(["One. ", "Two."])
+	withBreak, _ = run(["One. ", BreakCommand(time=700), "Two."])
+	gap = ms(len(withBreak)) - ms(len(plain))
+	check(200 < gap < 800, "BreakCommand of 700 ms in place of the engine's own pause adds %.0f ms" % gap)
+	# languages
+	check(synth._languageFor("fr_FR", 0) == 2 and synth._languageFor("de", 0) == 3, "fr_FR is French, de is German")
+	check(synth._languageFor("nl-NL", 0) == 5 and synth._languageFor("es_MX", 0) == 1, "nl-NL is Dutch, es_MX is Spanish")
+	check(synth._languageFor("ja", 0) == 0 and synth._languageFor(None, 0) == 0, "an unknown language keeps the voice")
+	english, _ = run(["Hello. ", "Hello. "])
+	both, ev = run(["Hello. ", LangChangeCommand("fr_FR"), "Bonjour, je parle français. ", IndexCommand(4), LangChangeCommand(None), "Hello."])
+	want, _ = direct(["Hello. ", (keynote.KGD_LANGUAGE, 2), "Bonjour, je parle français. ", 0, (keynote.KGD_LANGUAGE, 0), "Hello."])
+	check(both == want, "a sequence in two languages equals the engine's own with a language change")
+	check([e[0] for e in ev] == ["index", "done"] and len(both) > len(english), "and its index arrives")
+	synth.voice = "spanish"
+	spanish, _ = run(["Hola. ", LangChangeCommand(None), "Hola."])
+	check(spanish == direct(["Hola. ", "Hola."], lang=1)[0], "LangChangeCommand(None) is the voice's own language")
+	synth.voice = "english"
 
 
 def test_settings():
-	vals = dict(rate=73, pitch=31, inflection=88, volume=64, headsize="3", excitation="6",
-		unvoicedVolume=20, abbreviations=False, phrasePrediction=False, numberProcessing=True,
-		embeddedCommands=False)
-	for k, v in vals.items():
-		setattr(synth, k, v)
-	for k, v in vals.items():
-		check(getattr(synth, k) == v, "settings: %s round trip (%r)" % (k, getattr(synth, k)))
-	texts, _ = utteranceText(["Number 1234567 here"])
-	t = texts[0]
-	for part in ("[r%d]" % keynote._rateToR(73), "[e6]", "[v3]", "[f%d]" % keynote._pitchToHz(31),
-			"[h%d]" % keynote._inflectionToH(88), "[u%d]" % keynote._unvoicedToU(20),
-			"[n10,1]", "[~1,1]", "1,234,567"):
-		check(part in t, "settings: %s in %r" % (part, t))
-	synth.voice = "german"
-	check("1.234.567" in utteranceText(["Zahl 1234567"])[0][0], "settings: German number grouping")
-	synth.voice = "english"
-	synth.headsize = "4"
-	check(synth.headsize == "3", "settings: invalid head size ignored")
-	# each engine setting changes the audio
-	base = dict(rate=50, pitch=50, inflection=50, volume=100, headsize="1", excitation="3",
-		unvoicedVolume=50, abbreviations=True, phrasePrediction=True, numberProcessing=False)
-	for k, v in base.items():
-		setattr(synth, k, v)
-	ref, _ = run(["Dr. Smith said: this is a test of every setting, over and over again."])
-	for k, v in (("rate", 80), ("pitch", 70), ("inflection", 10), ("headsize", "2"), ("excitation", "5"),
-			("unvoicedVolume", 90), ("abbreviations", False)):
-		setattr(synth, k, v)
-		a, _ = run(["Dr. Smith said: this is a test of every setting, over and over again."])
-		check(a != ref, "settings: %s changes the audio" % k)
-		setattr(synth, k, base[k])
-	# volume scales the samples
-	synth.volume = 100
-	a100, _ = run(["Volume test."])
-	synth.volume = 50
-	a50, _ = run(["Volume test."])
-	s100 = array.array("h", a100)
-	s50 = array.array("h", a50)
-	check(len(s100) == len(s50) and all(abs(int(x * 50 / 100) - y) <= 1 for x, y in zip(s100, s50)),
-		"settings: volume 50 halves the samples")
-	synth.volume = 0
-	a0, _ = run(["Volume test."])
-	check(not any(a0), "settings: volume 0 is silent")
-	synth.volume = 100
-	# rate: monotonic speed
-	lens = []
-	for r in (0, 25, 50, 75, 100):
-		synth.rate = r
-		a, _ = run(["The quick brown fox jumps over the lazy dog."])
-		lens.append(len(a))
-	check(all(x > y for x, y in zip(lens, lens[1:])), "settings: faster with higher rate %r" % lens)
-	for k, v in base.items():
-		setattr(synth, k, v)
-
-
-def test_text():
-	texts, _ = utteranceText(["a[r5]b [i9] x"])
-	check("[r5]" not in texts[0] and "[i9]" not in texts[0] and "(r5)" in texts[0],
-		"text: user brackets are not commands: %r" % texts)
-	texts, _ = utteranceText(["café naïve Straße señor “quoted” — ÀÉ €5 日本"])
-	t = texts[0]
-	enc = t.encode("cp437")
-	check("café naïve Straße señor" in t and '"quoted"  -  ' in t and "AÉ" in t and "EUR5" in t,
-		"text: code page 437, accents kept where possible: %r" % t)
-	check(len(enc) == len(t), "text: encodable")
-	audio, ev = run(["café “quoted” — naïve €5 日本 \x00\x07\r\n end"])
-	check(ev[-1][0] == "done", "text: unicode and control characters")
-	synth.embeddedCommands = True
+	text = "First sentence. Second sentence. Third sentence."
+	own, _ = run([text])
+	synth.sentencepause = "60"
+	short, _ = run([text])
+	check(short == direct([text], maxPause=60)[0], "longest pause 60 ms: audio equals the engine's with that limit")
+	synth.sentencepause = "200"
+	middle, _ = run([text])
+	synth.sentencepause = "0"
+	check(
+		len(short) < len(middle) < len(own),
+		"longest pause between sentences: %.0f ms (60), %.0f ms (200), %.0f ms (engine)" % (ms(len(short)), ms(len(middle)), ms(len(own))),
+	)
+	# abbreviations, phrase prediction, number grouping, engine commands
+	a, _ = run(["Dr. Smith lives on Main St. in the U.S.A."])
+	synth.abbreviations = False
+	b, _ = run(["Dr. Smith lives on Main St. in the U.S.A."])
+	synth.abbreviations = True
+	check(a != b, "expand abbreviations changes the speech")
+	long = "When the sun rises over the mountains the birds begin to sing and the people of the village wake up and go to work in the fields"
+	a, _ = run([long])
+	synth.phrasePrediction = False
+	b, _ = run([long])
+	synth.phrasePrediction = True
+	check(a != b, "phrase prediction changes the speech")
+	a, _ = run(["1234567"])
 	synth.numberProcessing = True
-	texts, _ = utteranceText(["a", IndexCommand(3), "[r12345] 123456 b"])
-	check("[r12345] [i2]123,456" in texts[0], "text: numbers and marks skip embedded commands: %r" % texts)
+	b, _ = run(["1234567"])
 	synth.numberProcessing = False
-	texts, _ = utteranceText(["a [r5] b"])
-	check("[r5]" in texts[0], "text: embedded commands allowed")
-	run(["[n1,1] spelled [r200] slow"])
-	audio2, ev = run(["Hello."])
+	check(a != b, "group long numbers changes the speech: %.0f ms and %.0f ms" % (ms(len(a)), ms(len(b))))
+	a, _ = run(["[r200] slow"])
+	synth.embeddedCommands = True
+	b, _ = run(["[r200] slow"])
 	synth.embeddedCommands = False
-	audio3, ev = run(["Hello."])
-	check(audio2 == audio3, "text: embedded commands do not affect the next utterance")
-	audio, ev = run(["", "   "])
-	check(ev == [("done", None, 0)], "text: empty sequence: %r" % ev)
-
-
-def test_stress():
-	rnd = random.Random(5)
-	words = " ".join(SAY_ALL).split()
-	for n in range(150):
-		seq = []
-		for k in range(rnd.randint(0, 6)):
-			c = rnd.random()
-			if c < 0.5:
-				seq.append(" ".join(rnd.choice(words) for _ in range(rnd.randint(1, 8))))
-			elif c < 0.7:
-				seq.append(IndexCommand(n * 10 + k))
-			elif c < 0.8:
-				seq.append(CharacterModeCommand(rnd.random() < 0.5))
-			elif c < 0.88:
-				seq.append(PitchCommand(offset=rnd.randint(-20, 30)))
-			elif c < 0.94:
-				seq.append(LangChangeCommand(rnd.choice(["en", "de", "fr", None])))
-			else:
-				seq.append(BreakCommand(rnd.randint(0, 100)))
-		synth.speak(seq)
-		r = rnd.random()
-		if r < 0.3:
-			synth.cancel()
-		elif r < 0.4:
-			synth.rate = rnd.randint(0, 100)
-		elif r < 0.45:
-			synth.voice = rnd.choice(list(synth.availableVoices))
-		time.sleep(rnd.random() * 0.01)
-	synth.cancel()
-	synth.voice = "english"
-	audio, ev = run(["Still working.", IndexCommand(1)])
-	check([e[1] for e in ev if e[0] == "index"] == [1], "stress: speech works afterwards %r" % ev)
+	c, _ = run(["[r200] slow"])
+	check(a != b and a == c, "engine commands in the text are obeyed only when allowed, and do not stay on")
+	plain, _ = run(["Hello world."])
+	check(plain == direct(["Hello world."])[0], "after all of that, plain speech equals the engine's own")
+	synth.sentencepause = "bad"
+	synth.headsize = "9"
+	synth.excitation = "0"
+	synth.voice = "bad"
+	check(
+		(synth.sentencepause, synth.headsize, synth.excitation, synth.voice) == ("0", "1", "3", "english"),
+		"values that are not choices are refused",
+	)
+	synth.rate = 500
+	synth.pitch = -3
+	check(synth.rate == 100 and synth.pitch == 0, "numbers are kept in range")
 	synth.rate = 50
+	synth.pitch = 50
+	# text the engine's code page lacks does not stop it
+	audio, ev = run(["Café naïve “quoted” — dash … 日本語 \x00\x07 €5", IndexCommand(1)])
+	check(peak(audio) > 1000 and [e[0] for e in ev] == ["index", "done"], "accents, typographic signs and unknown characters")
+
+
+def test_trimming():
+	"""with NVDA's own trimming of silence before speech (on by default in NVDA)"""
+	global synth
+	synth.terminate()
+	check(not synth._thread.is_alive() and synth._handle is None, "terminate ends the thread and frees the engine")
+	config.conf["speech"]["trimLeadingSilence"] = True
+	newSynth()
+	audio, ev = run([IndexCommand(1), "Hello world. ", IndexCommand(2), BreakCommand(time=300), IndexCommand(3), "Bye.", IndexCommand(4)])
+	check(
+		[(k, i) for k, i, _p in ev] == [("index", 1), ("index", 2), ("index", 3), ("index", 4), ("done", None)],
+		"indexes with NVDA's silence trimming: %s" % [(k, i) for k, i, _p in ev],
+	)
+	check(len(audio) > RATE, "audio with NVDA's silence trimming")
+	synth.terminate()
+	config.conf["speech"]["trimLeadingSilence"] = False
+
+
+NEXT = b""
 
 
 def main():
-	t0 = time.time()
-	for name, fn in sorted(globals().items()):
-		if name.startswith("test_"):
-			n = len(FAILS)
-			fn()
-			print("%-22s %s" % (name, "ok" if len(FAILS) == n else "FAILED"))
-	synth.terminate()
-	dll.knv_close(H)
-	check(not log.errors, "no errors logged: %r" % log.errors)
-	print("%d failures (%.1f s)" % (len(FAILS), time.time() - t0))
+	global NEXT
+	t = time.time()
+	NEXT = direct(["Next."])[0]
+	for test in (
+		test_load,
+		test_exact,
+		test_indexes,
+		test_queue,
+		test_latency,
+		test_cancel,
+		test_prosody,
+		test_commands,
+		test_settings,
+		test_trimming,
+	):
+		print(test.__name__)
+		test()
+	check(log.errors == [], "no errors in the log: %s" % log.errors)
+	check(log.warnings == [], "no warnings in the log: %s" % log.warnings)
+	bits = 64 if sys.maxsize > 2**32 else 32
+	print(
+		"nvda driver test (Python %d.%d, %d-bit): %d checks, %d failures, %.0f s"
+		% (sys.version_info[0], sys.version_info[1], bits, CHECKS[0], len(FAILS), time.time() - t),
+	)
 	return 1 if FAILS else 0
 
 

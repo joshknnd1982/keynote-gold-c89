@@ -2,12 +2,12 @@ class Action:
 	def __init__(self):
 		self.handlers = []
 
-	def register(self, h):
-		self.handlers.append(h)
+	def register(self, handler):
+		self.handlers.append(handler)
 
-	def unregister(self, h):
-		self.handlers.remove(h)
+	def unregister(self, handler):
+		self.handlers.remove(handler)
 
-	def notify(self, **kw):
-		for h in list(self.handlers):
-			h(**kw)
+	def notify(self, **kwargs):
+		for handler in list(self.handlers):
+			handler(**kwargs)

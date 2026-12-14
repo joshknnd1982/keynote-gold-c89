@@ -1,111 +1,103 @@
-# Keynote Gold Multimedia NVDA add-on
+# Keynote Gold Multimedia add-on for NVDA
 
-An NVDA synthesizer driver (`keynote`) for the C89 Keynote Gold Multimedia
-library in this package. It is modelled on the BeSTspeech add-on: the same
-settings, threading, indexing and audio path, adapted to Keynote's `[` command
-syntax and six languages.
+A synthesizer driver (`keynote`) for the NVDA screen reader. It talks to the engine
+through the streaming driver (`driver/kgdrv.h`) and plays through NVDA's own audio
+player.
 
-```
-nvda/
-  addon/manifest.ini                    add-on manifest (NVDA 2023.1 .. 2026.1)
-  addon/synthDrivers/keynote/__init__.py  the driver
-  addon/doc/en/readme.html              user documentation
-  dll/kgnvda.c                          small C API the driver calls via ctypes
-  build_addon.sh / build_addon.bat      build keynote.dll (x86 + x64) and the .nvda-addon
-  test/                                 tests against stand-in NVDA modules
-```
+- NVDA 2025.1 and later (32-bit Python 3.11) and NVDA 2026 (64-bit Python 3.13).
+  Written against the source of NVDA 2026.3.2. For NVDA 2023 and 2024 use version
+  1.0.0 of the add-on.
+- 6 voices (the languages), rate, pitch, inflection, volume, head size, excitation,
+  unvoiced volume, longest pause between sentences, abbreviations, phrase prediction,
+  number grouping, embedded engine commands.
+- Index marks, character mode, breaks, pitch, rate and volume commands, automatic
+  language switching.
 
-## Building
+## Files
 
-```
-sh build_addon.sh          # MinGW-w64 cross compilers: i686-w64-mingw32-gcc, x86_64-w64-mingw32-gcc
-```
+| File | What it is |
+| --- | --- |
+| `addon/manifest.ini` | name, version, NVDA versions |
+| `addon/synthDrivers/keynote/__init__.py` | the driver: settings and engine calls |
+| `addon/synthDrivers/keynote/_stream.py` | speaking thread, player, indexes, cancel |
+| `addon/doc/en/readme.html` | the user's guide |
+| `build_addon.sh` | builds the engine library and packs the add-on |
+| `test/test_driver.py` | the test |
+| `test/fakenvda/` | stand-ins for NVDA's modules |
 
-This builds `addon/synthDrivers/keynote/lib/x86/keynote.dll` (32-bit NVDA up
-to 2025.x) and `lib/x64/keynote.dll` (64-bit NVDA 2026.1+), statically linked
-with no dependencies, and packs `keynote-1.0.0.nvda-addon`. The engine compiles in a
-few minutes, with at most about 130 MB of RAM per file. On Windows,
-`build_addon.bat` does the same with MSYS2's MinGW toolchains.
+`_stream.py` and `test/fakenvda/` are the same as in the Infovox 230 Reborn add-on
+(`infovox-230-reborn`). Edit them there.
 
-## How it works
+## Build
 
-* **Utterances.** Each speech sequence is turned into engine utterances. Every
-  utterance starts with the full parameter prefix
-  `[rN][eN][vN][fN][hN][uN][n10,x][~1,x]` (plus `[n1,1]` in character mode),
-  so settings never leak between utterances, and ends with ` ~|` as in the
-  BeSTspeech add-on. `knv_speak` resets the engine to its power-on state,
-  selects the language, sends the text and a carriage return, and runs the
-  engine until it goes idle.
-* **Languages.** The voice combo box lists English, Spanish, French, German,
-  Italian and Dutch (`en es fr de it nl`). `LangChangeCommand` (NVDA's
-  automatic language switching) ends the current utterance and continues in
-  the matching language; unknown languages and `None` go back to the selected
-  voice.
-* **Index and say all.** `IndexCommand`s become Keynote's index command
-  `[iK]`, inserted before the next word, with K = 2..255 (the engine reports
-  0 and 1 on its own at some utterance boundaries, so they are not used).
-  Indexes before any text are reported before the utterance; indexes after the
-  last word, after its audio. Several indexes at one position share a mark. If
-  one sequence needs more than 254 marks, a new utterance is started. The DLL
-  reports each mark at its exact sample position (where the engine queues the
-  mark in its output buffer). The driver feeds `nvwave` and fires
-  `synthIndexReached` through `WavePlayer.feed(onDone=...)`, so the index is
-  reported when the audio has played up to that point.
-  `synthDoneSpeaking` follows the last chunk.
-* **Cancel.** `cancel()` bumps a generation counter, stops the player and
-  aborts the engine from within its audio callback. Stale queued jobs are
-  dropped.
-* **Other commands.** `PitchCommand` (capital pitch) and `RateCommand` become
-  inline `[f]`/`[r]` commands. `CharacterModeCommand` becomes `[n1,1]`/`[n1,0]`.
-  `BreakCommand` splits the utterance and inserts silence.
-* **Text.** Text is sent in code page 437 (the engine's character set). Other
-  characters are decomposed (NFKD) or replaced (`“”` → `"`, `—` → `-`,
-  `€` → `EUR`). Unless "Allow embedded commands" is on, `[` and `]` are
-  replaced by parentheses. "Group long numbers" adds thousands separators
-  (`,` in English, `.` elsewhere) without touching embedded commands.
-
-## Settings
-
-| NVDA setting | Engine | Mapping |
-|---|---|---|
-| Voice | language 0..5 | English, Spanish, French, German, Italian, Dutch |
-| Rate 0..100 | `[r]` −70..200 | 50 → 0 (normal). Measured duration relative to normal: 0.38× at 0, 2.7× slower… see below |
-| Pitch 0..100 | `[f]` Hz | 50 → 80 Hz, one octave per 25 steps, min 43 Hz |
-| Inflection 0..100 | `[h]` | 50 → engine default |
-| Volume 0..100 | sample scaling | linear, 100 = engine output unchanged |
-| Head size 1..3 | `[v]` | 1 = default (4..7 behave like 1 in the engine) |
-| Excitation 1..7 | `[e]` | 3 = default |
-| Unvoiced volume 0..100 | `[u]` −70..20 | 50 → 0 |
-| Expand abbreviations | `[n10,0/1]` | on = 0 (engine default) |
-| Phrase prediction | `[~1,0/1]` | on = 0 (engine default) |
-| Group long numbers | driver | thousands separators in numbers of 5+ digits |
-| Allow embedded commands | driver | off: `[` `]` → `(` `)` |
-
-Keynote's `[r]` is a duration offset, not a speed: larger is slower. The driver
-inverts it so higher NVDA rates are faster: 0 → `[r200]` (2.7× the normal
-duration), 50 → `[r0]`, 100 → `[r-90]` (0.275×, where the engine saturates).
-
-## Tests
+With the winlibs MinGW-w64 compilers in `C:\winlibs`:
 
 ```
-sh test/run.sh
+CC32=/c/winlibs/mingw32/bin/gcc CC64=/c/winlibs/mingw64/bin/gcc sh nvda/build_addon.sh
 ```
 
-This builds the library natively as `test/build/keynote/lib/x64/keynote.dll`
-(an ELF shared object under the Windows name, which the driver loads with
-ctypes). It then runs `test_driver.py` against `fakenvda/`, minimal stand-ins
-for the NVDA modules the driver imports. The tests check:
+It runs `build_win.sh` (the engine library, 73 big files, a few minutes the first
+time), copies `kgdrv.dll` for 32-bit and 64-bit next to the driver, checks that the
+libraries only use functions Windows XP has, and writes
+`nvda/keynote-<version>.nvda-addon`. The libraries are built, not kept in the
+repository.
 
-* that the driver's audio is identical to the engine's audio for the same text;
-* the ` ~|` suffix and the default prefix;
-* index order and positions in say all;
-* leading, trailing and index-only sequences;
-* that marks do not change the audio;
-* more than 254 indexes;
-* that each of the six voices is distinct and matches the engine;
-* `LangChangeCommand` splitting;
-* cancel;
-* capital pitch, character mode, breaks and inline rate;
-* every setting's round trip and its effect on the audio, volume scaling and silence at 0, and that higher rates give shorter audio;
-* code page 437 and Unicode text, and embedded-command handling;
-* a randomized stress run.
+## Test
+
+```
+python nvda/test/test_driver.py
+```
+
+The test loads the real driver and the real engine. NVDA itself is replaced by small
+stand-ins; the audio player among them follows NVDA's player (`wasapi.cpp`) in the
+points that matter for timing: when a done-callback fires, what `stop` throws away,
+how `feed` blocks. This engine repeats itself to the sample, so the test compares
+whole utterances byte for byte with the engine library used directly: plain speech,
+every voice, rate, pitch, spelling, a language change, the pause limit. It also checks
+that indexes are reported at the engine's mark positions and that after a cancel the
+player gets the new speech and nothing else. Run it with a 64-bit and a 32-bit Python
+to test both libraries.
+
+It does not run inside NVDA. That has to be tried by hand: install the add-on, choose
+the synthesizer, read a document with say all, and interrupt it.
+
+## What changed from version 1.0.0
+
+Version 1.0.0 had its own small C interface (`dll/kgnvda.c`) and wrote the engine's
+commands in Python. All of that is now in the shared driver (`driver/kgdrv.c`), which
+the SAPI 5 engine and the Android engine also use:
+
+- text conversion to the engine's code page, harmless brackets, number grouping;
+- the settings as engine commands, in the order the engine needs;
+- any number of marks (the engine's own index command carries one byte);
+- silences and language changes inside an utterance;
+- stop from any thread, halting the engine in the middle of a tick;
+- cutting the silence before the first word and after the last.
+
+The Python side only maps NVDA's settings and commands to driver calls.
+
+## How it answers fast
+
+- NVDA's thread only queues the text. A second thread runs the engine.
+- Audio goes to the player the moment the engine has it. The first block is there
+  about 1 ms after `speak`. Version 1.0.0 held one block (46 ms) back.
+- `cancel` raises the engine's stop flag and empties the player. The engine halts at
+  its next block of audio. New speech starts 1 to 2 ms later.
+
+## Settings and the engine
+
+| NVDA setting | Engine value |
+| --- | --- |
+| Voice | language 0 to 5 |
+| Rate 0 to 100 | speed 37 to 364 percent, 50 is 100 |
+| Pitch 0 to 100 | 43 to 320 Hz, 50 is 80 Hz |
+| Inflection 0 to 100 | -100 to 150, 50 is 0 |
+| Volume 0 to 100 | sample scaling |
+| Head size 1 to 3 | `[v]` |
+| Excitation 1 to 7 | `[e]` |
+| Unvoiced volume 0 to 100 | -70 to 20, 50 is 0 |
+| Longest pause | `KGD_CFG_MAX_PAUSE_MS` |
+| Expand abbreviations | `[n10]` |
+| Phrase prediction | `[~1]` |
+| Group long numbers | `KGD_CFG_GROUP_NUMBERS` |
+| Allow embedded commands | `KGD_CFG_RAW_COMMANDS` |

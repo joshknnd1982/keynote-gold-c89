@@ -6,72 +6,58 @@
 </head>
 <body>
 <h1>Keynote Gold Multimedia for NVDA</h1>
+<p>Version 1.1.0. For NVDA 2025.1 and later, tested with the programming interface of NVDA 2026.3.2.</p>
+<p>This add-on makes NVDA speak with Keynote GOLD Multimedia, the software synthesizer
+of Pulse Data International (version 1.15, 2000), in English, Spanish, French, German,
+Italian and Dutch. The engine is a portable rebuild in C that gives the same audio as
+the original. Nothing else has to be installed.</p>
+<p>If you use NVDA 2023 or 2024, stay with version 1.0.0 of this add-on.</p>
 
-<p>This add-on lets NVDA speak with Keynote GOLD Multimedia, the software
-synthesizer of Pulse Data International (version 1.15.08c, 2000), in English,
-Spanish, French, German, Italian and Dutch. The engine is a portable
-reimplementation that produces the same audio as the original. It runs inside
-NVDA, so it works with both 32-bit NVDA (2023.1 to 2025.x) and 64-bit NVDA
-(2026.1 and later).</p>
-
-<h2>Using it</h2>
-<p>Open NVDA's Speech settings (NVDA+control+s), choose <strong>Keynote Gold
-Multimedia</strong> as the synthesizer, and adjust the voice in the Voice
-settings panel or the synth settings ring.</p>
+<h2>Choosing the synthesizer</h2>
+<ol>
+<li>Press NVDA+Control+S. The Select Synthesizer dialog opens.</li>
+<li>Choose Keynote Gold Multimedia and press Enter.</li>
+</ol>
 
 <h2>Settings</h2>
-<dl>
-<dt>Voice</dt>
-<dd>The language: English, Español, Français, Deutsch, Italiano or
-Nederlands. Each language has its own pronunciation rules and voice. When
-NVDA's automatic language switching is on, text marked as one of these
-languages is read in it.</dd>
-<dt>Rate</dt>
-<dd>50 is the engine's normal speed. Lower is slower, down to about 0.37 times
-normal; higher is faster, up to about 3.6 times normal, where the engine
-reaches its fastest speed.</dd>
-<dt>Pitch</dt>
-<dd>The base pitch of the voice. 50 is the engine's default of 80 Hz; each
-25 steps up is an octave higher (320 Hz at 100); the lowest is 43 Hz.</dd>
-<dt>Inflection</dt>
-<dd>How much the pitch moves in sentence intonation. 0 is flat, 50 is the
-engine's default, 100 is very lively.</dd>
-<dt>Volume</dt>
-<dd>Loudness, 100 being the engine's normal level.</dd>
-<dt>Head size</dt>
-<dd>Vocal tract size, 1 to 3 (engine default 1).</dd>
-<dt>Excitation</dt>
-<dd>The voice source (glottal pulse), 1 to 7 (engine default 3).</dd>
-<dt>Unvoiced volume</dt>
-<dd>Loudness of hissing sounds (s, f, sh&hellip;) relative to the voice. 50 is
-the engine's default.</dd>
-<dt>Expand abbreviations</dt>
-<dd>On (default): abbreviations such as "Dr." and "St." are expanded to words.
-Off: they are read as written.</dd>
-<dt>Phrase prediction</dt>
-<dd>On (default): the engine splits long sentences into natural phrases.</dd>
-<dt>Group long numbers</dt>
-<dd>Off by default. When on, numbers of five or more digits get thousands
-separators (a comma in English, a period in the other languages).</dd>
-<dt>Allow embedded commands</dt>
-<dd>Off by default. Keynote commands are written in square brackets, for
-example <code>[r50]</code>. When this is off, square brackets in the text are
-replaced by parentheses, so web pages and documents cannot change the voice.
-When it is on, text can contain engine commands; each utterance still starts
-with your settings.</dd>
-</dl>
-
-<h2>How it works</h2>
+<p>Press NVDA+Control+V to open the Speech settings. The first nine are also in the
+synth settings ring.</p>
 <ul>
-<li>Speech is produced on a background thread and played through NVDA's own
-audio output, on the device selected in NVDA's settings.</li>
-<li>Say all and the other features that follow the speech are supported: NVDA's
-index markers become the engine's own index command, placed right before the
-next word, and are reported when the audio reaches that point.</li>
-<li>Capital letters can be spoken at a higher pitch, and characters are spelled
-in the engine's spelling mode.</li>
-<li>Every utterance ends with <code>~|</code>, as in the BeSTspeech
-add-on.</li>
+<li>Voice: the language. English, Español, Français, Deutsch, Italiano or Nederlands.</li>
+<li>Rate: 50 is the engine's normal speed. 0 is about 0.37 times normal. 100 is about
+3.6 times normal, the fastest the engine goes.</li>
+<li>Pitch: 50 is the engine's own 80 hertz. Each 25 steps up is an octave. 100 is
+320 hertz. 0 is 43 hertz.</li>
+<li>Inflection: how much the pitch moves. 0 is flat, 50 is the engine's own.</li>
+<li>Volume.</li>
+<li>Head size: 1 to 3. 1 is the engine's own.</li>
+<li>Excitation: the kind of voice source, 1 to 7. 3 is the engine's own.</li>
+<li>Unvoiced volume: how loud sounds such as s and f are. 50 is the engine's own.</li>
+<li>Longest pause between sentences: the engine pauses about 430 milliseconds between
+two sentences. Longer pauses than the chosen value are cut to it. At the start the
+pauses are as the engine makes them. No sound is lost.</li>
+<li>Expand abbreviations: on reads Dr. and St. as words.</li>
+<li>Phrase prediction: on splits long sentences into phrases.</li>
+<li>Group long numbers: on reads a number of five or more digits as one number, with
+thousands separators.</li>
+<li>Allow embedded commands: off at the start. Keynote commands are written in square
+brackets, such as <code>[r50]</code>. When this is off, they are read as text, so a web
+page cannot change the voice. When it is on, they reach the engine.</li>
 </ul>
+
+<h2>What is new in version 1.1.0</h2>
+<ul>
+<li>Speech starts sooner: the first sound reaches NVDA about 1 millisecond after NVDA
+asks for it. Before, one block of sound (46 milliseconds) was held back.</li>
+<li>Speech stops sooner: the engine halts at its next block of sound. Before, it
+finished its piece of work first, which took up to about 35 milliseconds.</li>
+<li>The engine's silence before the first word and after the last is cut.</li>
+<li>New setting: longest pause between sentences.</li>
+<li>Volume changes inside speech work.</li>
+<li>Needs NVDA 2025.1 or later.</li>
+</ul>
+
+<h2>Source</h2>
+<p><a href="https://github.com/joshknnd1982/keynote-gold-c89">https://github.com/joshknnd1982/keynote-gold-c89</a></p>
 </body>
 </html>
