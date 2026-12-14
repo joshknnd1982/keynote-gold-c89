@@ -215,7 +215,7 @@ Three engines are built on the library. All use the streaming driver in `driver/
   `sh nvda/build_addon.sh` builds the library for 32-bit and 64-bit NVDA and packs
   the add-on; `python nvda/test/test_driver.py` tests the driver. See `nvda/README.md`.
 - **Android**: `android/`. A text-to-speech engine that Android can use as the
-  phone's voice. The source is complete; the APK is not built yet. See
+  phone's voice. The APK is in the test release; it has not run on a phone yet. See
   `android/README.md`.
 
 Installers and the add-on are on the repository's Releases page. Changes are listed

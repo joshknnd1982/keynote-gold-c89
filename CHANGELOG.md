@@ -1,11 +1,17 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 Android APK, 2026-12-14 (added to the 1.1.0 test release)
 
 ### Added
 
-- `android/test/arm_check.sh`: runs the engine, compiled as for Android, on emulated
-  64-bit and 32-bit ARM processors and compares its sound with the PC's.
+- `keynote-gold-1.1.0.apk`: the Android text-to-speech engine as one APK for 64-bit
+  ARM (arm64-v8a) and 32-bit ARM (armeabi-v7a), Android 5.0 and later. Built from
+  commit 7bcb26a with JDK 17, SDK platform 35, build-tools 35.0.0 and NDK
+  27.3.13750724. Signed with a test key.
+- `android/test/arm_check.sh`: runs the engine on emulated 64-bit and 32-bit ARM
+  processors and compares its sound with the PC's. It tests the engine built from
+  the sources with the APK's compiler flags, and the very object files that are in
+  the APK, linked with Android's own C library.
 
 ### Changed
 
@@ -14,8 +20,16 @@
 
 ### Tested
 
-- Emulated ARM, 64-bit and 32-bit: 66 utterances in all 6 languages, each the same as
-  on the PC to the sample.
+- Emulated ARM, 64-bit and 32-bit, built from the sources and from the APK's object
+  files: 66 utterances in all 6 languages, each the same as on the PC to the sample,
+  in all four programs.
+- The APK with the SDK's tools: manifest, signature (schemes 1, 2 and 3), zip
+  alignment, both libraries aligned for 16 KB memory pages.
+
+### Not tested
+
+- The APK has not run on a phone. Not shown: that it installs, that Android lists
+  the engine, how it sounds and how fast it is there.
 
 ## 1.1.0, 2026-12-14 (test release)
 
