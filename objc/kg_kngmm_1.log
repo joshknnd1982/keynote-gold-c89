@@ -1,0 +1,191 @@
+src/kg_kngmm_1.c:842:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+  842 |     KG_T(0x06a0) if ((SF==OF)) goto L_06ab; /* jcc 0x6ab */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:842:25: note: remove extraneous parentheses around the comparison to silence this warning
+  842 |     KG_T(0x06a0) if ((SF==OF)) goto L_06ab; /* jcc 0x6ab */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:842:25: note: use '=' to turn this equality comparison into an assignment
+  842 |     KG_T(0x06a0) if ((SF==OF)) goto L_06ab; /* jcc 0x6ab */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:1188:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 1188 |     KG_T(0x0a17) if ((SF==OF)) goto L_0942; /* jcc 0x942 */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:1188:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 1188 |     KG_T(0x0a17) if ((SF==OF)) goto L_0942; /* jcc 0x942 */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:1188:25: note: use '=' to turn this equality comparison into an assignment
+ 1188 |     KG_T(0x0a17) if ((SF==OF)) goto L_0942; /* jcc 0x942 */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:2159:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 2159 |     KG_T(0x125b) if ((SF==OF)) goto L_1268; /* jcc 0x1268 */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:2159:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 2159 |     KG_T(0x125b) if ((SF==OF)) goto L_1268; /* jcc 0x1268 */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:2159:25: note: use '=' to turn this equality comparison into an assignment
+ 2159 |     KG_T(0x125b) if ((SF==OF)) goto L_1268; /* jcc 0x1268 */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:3520:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 3520 |     KG_T(0x7a14) if ((SF==OF)) goto L_7a1e; /* jcc 0x7a1e */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:3520:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 3520 |     KG_T(0x7a14) if ((SF==OF)) goto L_7a1e; /* jcc 0x7a1e */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:3520:25: note: use '=' to turn this equality comparison into an assignment
+ 3520 |     KG_T(0x7a14) if ((SF==OF)) goto L_7a1e; /* jcc 0x7a1e */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:4864:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 4864 |     KG_T(0x8602) if ((SF==OF)) goto L_860c; /* jcc 0x860c */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:4864:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 4864 |     KG_T(0x8602) if ((SF==OF)) goto L_860c; /* jcc 0x860c */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:4864:25: note: use '=' to turn this equality comparison into an assignment
+ 4864 |     KG_T(0x8602) if ((SF==OF)) goto L_860c; /* jcc 0x860c */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:6139:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 6139 |     KG_T(0x9296) if ((SF==OF)) goto L_92b4; /* jcc 0x92b4 */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:6139:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 6139 |     KG_T(0x9296) if ((SF==OF)) goto L_92b4; /* jcc 0x92b4 */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:6139:25: note: use '=' to turn this equality comparison into an assignment
+ 6139 |     KG_T(0x9296) if ((SF==OF)) goto L_92b4; /* jcc 0x92b4 */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:6164:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 6164 |     KG_T(0x92ee) if ((SF==OF)) goto L_930c; /* jcc 0x930c */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:6164:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 6164 |     KG_T(0x92ee) if ((SF==OF)) goto L_930c; /* jcc 0x930c */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:6164:25: note: use '=' to turn this equality comparison into an assignment
+ 6164 |     KG_T(0x92ee) if ((SF==OF)) goto L_930c; /* jcc 0x930c */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:6269:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 6269 |     KG_T(0x94a7) if ((SF==OF)) goto L_94ad; /* jcc 0x94ad */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:6269:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 6269 |     KG_T(0x94a7) if ((SF==OF)) goto L_94ad; /* jcc 0x94ad */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:6269:25: note: use '=' to turn this equality comparison into an assignment
+ 6269 |     KG_T(0x94a7) if ((SF==OF)) goto L_94ad; /* jcc 0x94ad */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:6284:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 6284 |     KG_T(0x94ce) if ((SF==OF)) goto L_94d3; /* jcc 0x94d3 */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:6284:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 6284 |     KG_T(0x94ce) if ((SF==OF)) goto L_94d3; /* jcc 0x94d3 */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:6284:25: note: use '=' to turn this equality comparison into an assignment
+ 6284 |     KG_T(0x94ce) if ((SF==OF)) goto L_94d3; /* jcc 0x94d3 */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:6349:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 6349 |     KG_T(0x958f) if ((SF==OF)) goto L_95ad; /* jcc 0x95ad */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:6349:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 6349 |     KG_T(0x958f) if ((SF==OF)) goto L_95ad; /* jcc 0x95ad */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:6349:25: note: use '=' to turn this equality comparison into an assignment
+ 6349 |     KG_T(0x958f) if ((SF==OF)) goto L_95ad; /* jcc 0x95ad */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:6374:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 6374 |     KG_T(0x95e7) if ((SF==OF)) goto L_9605; /* jcc 0x9605 */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:6374:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 6374 |     KG_T(0x95e7) if ((SF==OF)) goto L_9605; /* jcc 0x9605 */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:6374:25: note: use '=' to turn this equality comparison into an assignment
+ 6374 |     KG_T(0x95e7) if ((SF==OF)) goto L_9605; /* jcc 0x9605 */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:6475:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 6475 |     KG_T(0x9796) if ((SF==OF)) goto L_97a6; /* jcc 0x97a6 */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:6475:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 6475 |     KG_T(0x9796) if ((SF==OF)) goto L_97a6; /* jcc 0x97a6 */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:6475:25: note: use '=' to turn this equality comparison into an assignment
+ 6475 |     KG_T(0x9796) if ((SF==OF)) goto L_97a6; /* jcc 0x97a6 */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:6495:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 6495 |     KG_T(0x97d5) if ((SF==OF)) goto L_97da; /* jcc 0x97da */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:6495:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 6495 |     KG_T(0x97d5) if ((SF==OF)) goto L_97da; /* jcc 0x97da */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:6495:25: note: use '=' to turn this equality comparison into an assignment
+ 6495 |     KG_T(0x97d5) if ((SF==OF)) goto L_97da; /* jcc 0x97da */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:6569:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 6569 |     KG_T(0x989f) if ((SF==OF)) goto L_98a7; /* jcc 0x98a7 */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:6569:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 6569 |     KG_T(0x989f) if ((SF==OF)) goto L_98a7; /* jcc 0x98a7 */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:6569:25: note: use '=' to turn this equality comparison into an assignment
+ 6569 |     KG_T(0x989f) if ((SF==OF)) goto L_98a7; /* jcc 0x98a7 */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:7902:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 7902 |     KG_T(0xa552) if ((SF==OF)) goto L_a55a; /* jcc 0xa55a */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:7902:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 7902 |     KG_T(0xa552) if ((SF==OF)) goto L_a55a; /* jcc 0xa55a */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:7902:25: note: use '=' to turn this equality comparison into an assignment
+ 7902 |     KG_T(0xa552) if ((SF==OF)) goto L_a55a; /* jcc 0xa55a */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:8295:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 8295 |     KG_T(0xa865) if ((SF==OF)) goto L_a872; /* jcc 0xa872 */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:8295:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 8295 |     KG_T(0xa865) if ((SF==OF)) goto L_a872; /* jcc 0xa872 */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:8295:25: note: use '=' to turn this equality comparison into an assignment
+ 8295 |     KG_T(0xa865) if ((SF==OF)) goto L_a872; /* jcc 0xa872 */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:8302:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 8302 |     KG_T(0xa876) if ((SF==OF)) goto L_a87f; /* jcc 0xa87f */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:8302:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 8302 |     KG_T(0xa876) if ((SF==OF)) goto L_a87f; /* jcc 0xa87f */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:8302:25: note: use '=' to turn this equality comparison into an assignment
+ 8302 |     KG_T(0xa876) if ((SF==OF)) goto L_a87f; /* jcc 0xa87f */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:8355:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 8355 |     KG_T(0xa8f3) if ((SF==OF)) goto L_a8f7; /* jcc 0xa8f7 */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:8355:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 8355 |     KG_T(0xa8f3) if ((SF==OF)) goto L_a8f7; /* jcc 0xa8f7 */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:8355:25: note: use '=' to turn this equality comparison into an assignment
+ 8355 |     KG_T(0xa8f3) if ((SF==OF)) goto L_a8f7; /* jcc 0xa8f7 */
+      |                         ^~
+      |                         =
+src/kg_kngmm_1.c:8853:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 8853 |     KG_T(0xac83) if ((SF==OF)) goto L_ac88; /* jcc 0xac88 */
+      |                       ~~^~~~
+src/kg_kngmm_1.c:8853:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 8853 |     KG_T(0xac83) if ((SF==OF)) goto L_ac88; /* jcc 0xac88 */
+      |                      ~  ^   ~
+src/kg_kngmm_1.c:8853:25: note: use '=' to turn this equality comparison into an assignment
+ 8853 |     KG_T(0xac83) if ((SF==OF)) goto L_ac88; /* jcc 0xac88 */
+      |                         ^~
+      |                         =
+19 warnings generated.

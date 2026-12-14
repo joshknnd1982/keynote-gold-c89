@@ -1,0 +1,11 @@
+src/kg_kgmtts_1.c:3552:25: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 3552 |     KG_T(0x1d99) if ((SF==OF)) goto L_1d9e; /* jcc 0x1d9e */
+      |                       ~~^~~~
+src/kg_kgmtts_1.c:3552:25: note: remove extraneous parentheses around the comparison to silence this warning
+ 3552 |     KG_T(0x1d99) if ((SF==OF)) goto L_1d9e; /* jcc 0x1d9e */
+      |                      ~  ^   ~
+src/kg_kgmtts_1.c:3552:25: note: use '=' to turn this equality comparison into an assignment
+ 3552 |     KG_T(0x1d99) if ((SF==OF)) goto L_1d9e; /* jcc 0x1d9e */
+      |                         ^~
+      |                         =
+1 warning generated.
