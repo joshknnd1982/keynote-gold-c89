@@ -327,6 +327,24 @@ static void test_features(void)
     CHECK(kgd_set(h, KGD_PITCH, 42) == -1 && kgd_set(h, KGD_HEAD, 4) == -1 && kgd_set(h, 99, 0) == -1 &&
           kgd_set(h, KGD_LANGUAGE, 6) == -1, "ranges", 0, 0);
 
+    /* pieces joined as they are */
+    sprintf(eng, PREFIX " %s ~|", "Hello there. How are you today?");
+    direct(0, eng, &a);
+    CHECK(kgd_config(h, KGD_CFG_JOIN, 0) == 0, "join off", 0, 0);
+    cap_reset(&b);
+    kgd_begin(h, on_drv, &b);
+    kgd_text(h, "Hel", -1); kgd_text(h, "lo there. ", -1); kgd_text(h, "How are you to", -1); kgd_text(h, "day?", -1);
+    CHECK(kgd_end(h) == 0, "end", 0, 0);
+    CHECK(same(&a, &b), "pieces joined as they are: audio differs", a.n, b.n);
+    sprintf(eng, PREFIX " One. [r-50]Two. ~|");
+    direct(0, eng, &a);
+    cap_reset(&b);
+    kgd_begin(h, on_drv, &b);
+    kgd_text(h, "One. ", -1); kgd_set(h, KGD_SPEED, 203); kgd_text(h, "Two.", -1);
+    CHECK(kgd_end(h) == 0 && same(&a, &b), "a setting between joined pieces", a.n, b.n);
+    kgd_set(h, KGD_SPEED, 100);
+    CHECK(kgd_config(h, KGD_CFG_JOIN, 1) == 0, "join on", 0, 0);
+
     /* speed */
     cap_reset(&b);
     kgd_speak(h, sample_text[0], on_drv, &b);

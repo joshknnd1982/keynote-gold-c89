@@ -71,6 +71,7 @@ typedef struct {
     int open;                   /* an engine utterance is in progress */
     int started;                /* a sound has gone out since kgd_begin */
     int trim, skipped;          /* dropping the silence before the next sound */
+    int fresh;                  /* nothing written since the prefix of the engine utterance */
     int oom;
     int in_engine;              /* inside an engine call (the callback must not re-enter) */
     /* marks written to the engine as [iN], waiting to be reported */
@@ -577,7 +578,17 @@ static int start_utt(Kgd *d)
     d->open = 1;
     d->ngrp = 0; d->ghead = 0; d->nids = 0;
     d->next_value = FIRST_MARK;
+    strcat(buf, " ");
+    d->fresh = 1;
     return feeds(d, buf);
+}
+
+/* the blank between two pieces (the prefix already ends with one) */
+static int gap(Kgd *d)
+{
+    int fresh = d->fresh;
+    d->fresh = 0;
+    return !fresh && d->cfg[KGD_CFG_JOIN] ? feeds(d, " ") : 0;
 }
 
 /* end the engine utterance and let it speak everything; the marks it did not report
@@ -632,6 +643,7 @@ void *kgd_open(void)
     d->cfg[KGD_CFG_TRIM_START] = 1;
     d->cfg[KGD_CFG_END_PAUSE_MS] = 60;
     d->cfg[KGD_CFG_BLOCK] = 512;
+    d->cfg[KGD_CFG_JOIN] = 1;
     return d;
 }
 
@@ -736,17 +748,19 @@ int kgd_set(void *h, int param, int value)
     d->sent[param] = value;
     pitch_commands(d, pc);
     switch (param) {
-    case KGD_SPEED:      sprintf(buf, " [r%d]", speed_to_r(value)); break;
+    case KGD_SPEED:      sprintf(buf, "[r%d]", speed_to_r(value)); break;
     case KGD_PITCH:
-    case KGD_INFLECTION: sprintf(buf, " %s", pc); break;
-    case KGD_HEAD:       sprintf(buf, " [v%d]%s", value, pc); break;
-    case KGD_EXCITATION: sprintf(buf, " [e%d]", value); break;
-    case KGD_UNVOICED:   sprintf(buf, " [u%d]", value); break;
-    case KGD_SPELL:      sprintf(buf, " [n1,%d]", value); break;
-    case KGD_ABBREV:     sprintf(buf, " [n10,%d]", value ? 0 : 1); break;
-    default:             sprintf(buf, " [~1,%d]", value ? 0 : 1); break;
+    case KGD_INFLECTION: sprintf(buf, "%s", pc); break;
+    case KGD_HEAD:       sprintf(buf, "[v%d]%s", value, pc); break;
+    case KGD_EXCITATION: sprintf(buf, "[e%d]", value); break;
+    case KGD_UNVOICED:   sprintf(buf, "[u%d]", value); break;
+    case KGD_SPELL:      sprintf(buf, "[n1,%d]", value); break;
+    case KGD_ABBREV:     sprintf(buf, "[n10,%d]", value ? 0 : 1); break;
+    default:             sprintf(buf, "[~1,%d]", value ? 0 : 1); break;
     }
-    return done(d, feeds(d, buf));
+    r = gap(d);
+    if (r == 0) r = feeds(d, buf);
+    return done(d, r);
 }
 
 int kgd_text(void *h, const char *utf8, int len)
@@ -772,7 +786,7 @@ int kgd_text(void *h, const char *utf8, int len)
         if (t[i] != ' ') { blank = 0; break; }
     if (blank) { free(a); free(b); return 0; }
     if (!d->open) r = start_utt(d);
-    if (r == 0) r = feeds(d, " ");
+    if (r == 0) r = gap(d);
     at = r == 0 && d->npend > 0 ? word_start(t, n) : -1;
     if (at >= 0) {
         /* the waiting marks become one engine mark right before the first letter or

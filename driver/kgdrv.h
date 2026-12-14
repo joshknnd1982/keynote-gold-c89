@@ -69,6 +69,8 @@ enum {
     KGD_CFG_BLOCK,          /* most samples per audio callback, 64..8192, default 512 */
     KGD_CFG_GROUP_NUMBERS,  /* 1: long numbers get thousands separators, default 0 */
     KGD_CFG_RAW_COMMANDS,   /* 1: engine commands ([...]) in the text are obeyed, default 0 */
+    KGD_CFG_JOIN,           /* 1 (default): a blank is put between the pieces of text;
+                               0: the pieces are joined as they are */
     KGD_NCFG
 };
 
