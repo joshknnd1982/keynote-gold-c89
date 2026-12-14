@@ -94,9 +94,12 @@ void    kgmm_set_mark_callback(kgmm_t *k, kgmm_mark_cb cb, void *user);
    should use 2..255. */
 int     kgmm_index(kgmm_t *k, int value);
 
-/* Stop the current kgmm_write()/kgmm_sync() as soon as possible; safe to
-   call from another thread.  Further audio and marks are suppressed and
-   those calls return KGMM_ABORTED until kgmm_reset(). */
+/* Stop the current kgmm_write()/kgmm_sync()/kgmm_pump() as soon as possible;
+   safe to call from another thread or from the audio callback.  The engine
+   is halted at its next block of audio (1024 samples), in the middle of
+   whatever it was computing.  Further audio and marks are suppressed and
+   those calls return KGMM_ABORTED until kgmm_reset(), which makes the
+   engine whole again. */
 void    kgmm_abort(kgmm_t *k);
 
 /* --- raw protocol --------------------------------------------------------

@@ -454,8 +454,12 @@ static void audio(Kgd *d, const short *s, int n)
     if (n <= 0) return;
     for (last = n - 1; last >= 0 && s[last] >= -SIL_THR && s[last] <= SIL_THR; last--) ;
     if (last < 0) { hold(d, s, n); return; }
+    /* the held silence was inside the speech: all of it, or what the pause limit allows */
+    if (d->started && d->cfg[KGD_CFG_MAX_PAUSE_MS] >= 0)
+        flush_held(d, (int)((long)d->cfg[KGD_CFG_MAX_PAUSE_MS] * KGMM_SAMPLE_RATE / 1000));
+    else
+        flush_held(d, d->nheld);
     d->started = 1;
-    flush_held(d, d->nheld);
     emit(d, s, last + 1);
     if (last + 1 < n) hold(d, s + last + 1, n - last - 1);
 }
@@ -477,6 +481,9 @@ static void on_audio(void *user, const short *s, size_t n)
 {
     Kgd *d = (Kgd *)user;
     if (!d->stop && n > 0) audio(d, s, (int)n);
+    /* stopped: halt the engine at once, in the middle of its tick. The next utterance
+       starts with kgmm_reset, which every engine utterance does anyway. */
+    if (d->stop) kgmm_abort(d->k);
 }
 
 static void on_mark(void *user, int value)
@@ -644,6 +651,7 @@ void *kgd_open(void)
     d->cfg[KGD_CFG_END_PAUSE_MS] = 60;
     d->cfg[KGD_CFG_BLOCK] = 512;
     d->cfg[KGD_CFG_JOIN] = 1;
+    d->cfg[KGD_CFG_MAX_PAUSE_MS] = -1;
     return d;
 }
 
@@ -664,7 +672,8 @@ int kgd_config(void *h, int key, int value)
     Kgd *d = (Kgd *)h;
     if (!d || key < 0 || key >= KGD_NCFG || d->active) return E_ARG;
     switch (key) {
-    case KGD_CFG_END_PAUSE_MS: if (value < -1 || value > 60000) return E_ARG; break;
+    case KGD_CFG_END_PAUSE_MS:
+    case KGD_CFG_MAX_PAUSE_MS: if (value < -1 || value > 60000) return E_ARG; break;
     case KGD_CFG_BLOCK: if (value < 64 || value > MAXBLOCK) return E_ARG; break;
     default: value = value != 0;
     }

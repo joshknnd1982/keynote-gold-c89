@@ -49,11 +49,12 @@ typedef struct {
     int stop_after;        /* stop once this many samples have arrived (0 = never) */
     int maxblock;
     double first;
+    double stopped;        /* when the callback first asked for the stop */
 } Cap;
 
 static void cap_reset(Cap *c)
 {
-    c->n = 0; c->nmarks = 0; c->stop_after = 0; c->maxblock = 0; c->first = 0.0;
+    c->n = 0; c->nmarks = 0; c->stop_after = 0; c->maxblock = 0; c->first = 0.0; c->stopped = 0.0;
 }
 
 static void cap_add(Cap *c, const short *s, int count)
@@ -81,7 +82,11 @@ static int on_drv(void *user, const short *s, int count, int mark)
     }
     if (count > c->maxblock) c->maxblock = count;
     cap_add(c, s, count);
-    return c->stop_after > 0 && c->n >= c->stop_after;
+    if (c->stop_after > 0 && c->n >= c->stop_after) {
+        if (c->stopped == 0.0) c->stopped = now_ms();
+        return 1;
+    }
+    return 0;
 }
 
 static void lib_audio(void *user, const short *s, size_t n) { cap_add((Cap *)user, s, (int)n); }
@@ -277,7 +282,7 @@ static void test_features(void)
     char eng[2048], out[256];
     int k, r, n100, n, zc;
     void *h;
-    double t0;
+    double t0, t1;
     memset(&a, 0, sizeof a);
     memset(&b, 0, sizeof b);
     memset(&c, 0, sizeof c);
@@ -505,9 +510,31 @@ static void test_features(void)
         t0 = now_ms();
         kgd_begin(h, on_drv, &b);
         r = kgd_text(h, big, -1);
+        t1 = now_ms();
         CHECK(r == 1, "long text stopped", r, 0);
         printf("  long text (%d characters): first audio after %.2f ms\n", len, b.first - t0);
         CHECK(b.first - t0 < 200.0, "first audio is slow", 0, 0);
+        /* the engine is halted in the middle of its tick, not run to the end of it */
+        printf("  stop asked after 1 second of audio: the call returned %.2f ms later\n", t1 - b.stopped);
+        CHECK(t1 - b.stopped < 5.0, "stop is slow (tenths of a millisecond)", (t1 - b.stopped) * 10, 0);
+        /* and it is whole again afterwards: the same audio as a new engine gives */
+        {
+            void *h2 = open_raw(), *h3 = open_raw();
+            Cap c2, c3;
+            memset(&c2, 0, sizeof c2);
+            memset(&c3, 0, sizeof c3);
+            c3.stop_after = 30000;
+            kgd_begin(h3, on_drv, &c3);
+            CHECK(kgd_text(h3, big, -1) == 1, "long text stopped on a new engine", 0, 0);
+            cap_reset(&c3);
+            CHECK(kgd_speak(h3, "Back again after the stop.", on_drv, &c3) == 0, "speak after the halt", 0, 0);
+            CHECK(kgd_speak(h2, "Back again after the stop.", on_drv, &c2) == 0, "speak on a new engine", 0, 0);
+            CHECK(c2.n > 5000 && same(&c3, &c2), "audio after a halt differs from a new engine", c3.n, c2.n);
+            kgd_close(h2);
+            kgd_close(h3);
+            free(c2.s);
+            free(c3.s);
+        }
         cap_reset(&b);
         t0 = now_ms();
         kgd_speak(h, "Yes.", on_drv, &b);
@@ -571,12 +598,75 @@ static void test_threads(void)
     }
 }
 
+/* the longest run of silent samples between the first and the last sound, and the
+ * number of samples that are not silent */
+static void pauses(const Cap *c, int *longest, int *loud)
+{
+    int i, run = 0, seen = 0;
+    *longest = 0;
+    *loud = 0;
+    for (i = 0; i < c->n; i++) {
+        if (quiet(c->s[i])) {
+            run++;
+        } else {
+            if (seen && run > *longest) *longest = run;
+            run = 0;
+            seen = 1;
+            (*loud)++;
+        }
+    }
+}
+
+static int say3(void *h, Cap *c)
+{
+    cap_reset(c);
+    return kgd_begin(h, on_drv, c) == 0 && kgd_mark(h, 1) == 0 && kgd_text(h, "Hello there.", -1) == 0 &&
+           kgd_mark(h, 2) == 0 && kgd_text(h, "How are you today?", -1) == 0 && kgd_mark(h, 3) == 0 &&
+           kgd_text(h, "I am fine.", -1) == 0 && kgd_end(h) == 0;
+}
+
+/* the limit on the pauses inside the speech */
+static void test_pause_limit(void)
+{
+    Cap a, b, c;
+    int la, lb, lc, na, nb, nc, limit = 100 * 11025 / 1000, k;
+    void *h = open_raw();
+    memset(&a, 0, sizeof a); memset(&b, 0, sizeof b); memset(&c, 0, sizeof c);
+
+    CHECK(say3(h, &a), "pause limit: reference", 0, 0);
+    pauses(&a, &la, &na);
+    CHECK(la > limit + 512, "pause limit: the engine's own sentence pause is too short to test", la, limit);
+
+    CHECK(kgd_config(h, KGD_CFG_MAX_PAUSE_MS, 100) == 0, "config pause limit", 0, 0);
+    CHECK(say3(h, &b), "pause limit: limited", 0, 0);
+    pauses(&b, &lb, &nb);
+    CHECK(lb <= limit + 512 && lb >= limit, "pause limit: longest pause", lb, limit);
+    CHECK(nb == na, "pause limit: sound was lost", nb, na);
+    CHECK(b.n < a.n, "pause limit: nothing was cut", b.n, a.n);
+    CHECK(b.nmarks == 3 && a.nmarks == 3, "pause limit: marks", b.nmarks, a.nmarks);
+    for (k = 0; k < 3 && k < b.nmarks; k++)
+        CHECK(b.mark[k] == k + 1 && b.markat[k] <= a.markat[k] && (k == 0 || b.markat[k] > b.markat[k - 1]),
+              "pause limit: mark place", b.markat[k], a.markat[k]);
+    printf("  pause limit 100 ms: sentence pause %d ms cut to %d ms, %d ms of audio instead of %d ms\n",
+           la * 1000 / 11025, lb * 1000 / 11025, b.n * 1000 / 11025, a.n * 1000 / 11025);
+
+    /* a limit above every pause changes nothing */
+    CHECK(kgd_config(h, KGD_CFG_MAX_PAUSE_MS, 60000) == 0, "config pause limit", 0, 0);
+    CHECK(say3(h, &c), "pause limit: high limit", 0, 0);
+    pauses(&c, &lc, &nc);
+    CHECK(same(&a, &c), "pause limit: a high limit changed the audio", lc, la);
+    CHECK(kgd_config(h, KGD_CFG_MAX_PAUSE_MS, -2) != 0, "pause limit: -2 accepted", 0, 0);
+    kgd_close(h);
+    free(a.s); free(b.s); free(c.s);
+}
+
 int main(void)
 {
     printf("engine %s, driver %x\n", kgd_engine_version(), kgd_version());
     test_languages();
     test_marks();
     test_features();
+    test_pause_limit();
     test_threads();
     printf("kgd_test: %ld checks, %ld failures\n", checks, failures);
     return failures != 0;

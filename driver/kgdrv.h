@@ -71,6 +71,9 @@ enum {
     KGD_CFG_RAW_COMMANDS,   /* 1: engine commands ([...]) in the text are obeyed, default 0 */
     KGD_CFG_JOIN,           /* 1 (default): a blank is put between the pieces of text;
                                0: the pieces are joined as they are */
+    KGD_CFG_MAX_PAUSE_MS,   /* longest silence left inside the speech, such as the pause
+                               between two sentences; longer ones are cut to this.
+                               -1 (default): all are left as they are */
     KGD_NCFG
 };
 

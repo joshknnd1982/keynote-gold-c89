@@ -88,6 +88,10 @@ static void sink(void *user, const unsigned char *pcm, long nbytes)
     if (k->warming) return;
     while (i + 1 < nbytes) {
         size_t n = 0;
+        /* kgmm_abort: halt the engine here, in the middle of its tick, instead of
+           letting it compute audio nobody will hear (a tick can be 7 seconds of
+           speech). The machine is left half-way; kgmm_reset makes it whole again. */
+        if (k->aborted) { kg_fault(0, 0, "aborted"); return; }
         while (n < 512 && i + 1 < nbytes) {
             unsigned v = (unsigned)pcm[i] | ((unsigned)pcm[i + 1] << 8);
             buf[n++] = (short)(v >= 0x8000u ? (int)v - 0x10000 : (int)v);
@@ -212,9 +216,11 @@ static int tick(kgmm_t *k)
 {
     static const kg_u16 args[5] = { 0, 0x113, 1, 0, 0 };  /* hwnd, WM_TIMER, id, time */
     long before = k->produced;
+    if (k->aborted && !k->warming) return KGMM_ABORTED;
     if (kgrt.fault) return KGMM_EFAULT;
     kgrt.ticks = (kgrt.ticks + KG_TICK_MS) & 0xffffffffUL;
     kg_call_far(KG_TIMER, args, 5, -1);
+    if (k->aborted && !k->warming) return KGMM_ABORTED;    /* halted in sink() */
     if (check_fault(k)) return KGMM_EFAULT;
     return (int)(k->produced - before);
 }

@@ -21,6 +21,10 @@ What it adds to the library:
 - A stop flag that any thread may set, volume, removal of the silence before the first
   sound (23 ms) and a limit on the silence after the last one (about half a second;
   the driver keeps 60 ms unless told otherwise).
+- A limit on the pauses inside the speech (`KGD_CFG_MAX_PAUSE_MS`; the engine leaves
+  about 430 ms between two sentences), off unless asked for, and an option to join
+  the pieces of text as they are instead of putting a blank between them
+  (`KGD_CFG_JOIN`).
 - A lock around the engine, which is a single machine. Handles may be used from
   different threads at the same time.
 
