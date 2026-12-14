@@ -1,3 +1,6 @@
 build/
 *.nvda-addon
 __pycache__/
+
+# SAPI 5 engine, voice manager and installer outputs
+sapi/installer/out/
