@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `android/test/arm_check.sh`: runs the engine, compiled as for Android, on emulated
+  64-bit and 32-bit ARM processors and compares its sound with the PC's.
+
+### Changed
+
+- Android: the engine is compiled with `-fno-strict-aliasing` (the build script is
+  shared with Infovox 230 Reborn, which needs it).
+
+### Tested
+
+- Emulated ARM, 64-bit and 32-bit: 66 utterances in all 6 languages, each the same as
+  on the PC to the sample.
+
 ## 1.1.0, 2026-12-14 (test release)
 
 ### Added
