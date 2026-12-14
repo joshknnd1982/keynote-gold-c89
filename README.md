@@ -188,7 +188,10 @@ src/kg_engine.mk      list of the generated engine objects (also in Makefile)
 src/kg_image.c        embedded engine data (generated)
 examples/kgmm_say.c   text-to-WAV tool
 test/                 verification corpus, expected hashes, check tool
-nvda/                 NVDA synthesizer add-on (driver, DLL wrapper, build, tests)
+driver/               streaming driver used by the speech engines
+sapi/                 SAPI 5 engine, voice manager and installer for Windows
+nvda/                 NVDA synthesizer add-on (driver, build, tests)
+android/              Android text-to-speech engine
 tools/                the reverse-engineering and generation pipeline (Python)
 ```
 
@@ -197,22 +200,26 @@ parsers, the CFG explorer, the x86 decoder and C generator, the Win16 reference
 environment and the snapshot exporter. Regenerating requires the original
 distribution files.
 
-## NVDA add-on
+## Speech engines
 
-`nvda/` is an NVDA synthesizer driver modelled on the BeSTspeech add-on (Keynote
-Gold's engine is a descendant of BeSTspeech). It offers:
+Three engines are built on the library. All use the streaming driver in `driver/`
+(`driver/kgdrv.h`, see `driver/README.md`).
 
-* the same settings, adapted to Keynote's commands: rate, pitch, inflection,
-  volume, head size, excitation, unvoiced volume, abbreviation expansion,
-  phrase prediction, number grouping and embedded commands;
-* the six languages in the voice combo box, plus NVDA's automatic language
-  switching;
-* index marks for say all;
-* ` ~|` appended to every utterance.
+- **Windows (SAPI 5)**: `sapi/`. 6 voices for every program that uses Windows'
+  speech interface, 32-bit and 64-bit, Windows XP to Windows 11, with a voice manager
+  and an installer. See `sapi/README.md`.
+- **NVDA**: `nvda/`. An add-on for the NVDA screen reader, NVDA 2025.1 to 2026.3:
+  rate, pitch, inflection, volume, head size, excitation, unvoiced volume, pause
+  limit, abbreviations, phrase prediction, number grouping, embedded commands, the
+  six languages with NVDA's automatic language switching, index marks for say all.
+  `sh nvda/build_addon.sh` builds the library for 32-bit and 64-bit NVDA and packs
+  the add-on; `python nvda/test/test_driver.py` tests the driver. See `nvda/README.md`.
+- **Android**: `android/`. A text-to-speech engine that Android can use as the
+  phone's voice. The source is complete; the APK is not built yet. See
+  `android/README.md`.
 
-`sh nvda/build_addon.sh` cross-compiles `keynote.dll` for 32- and 64-bit NVDA
-with MinGW-w64 and packs `keynote-1.0.0.nvda-addon`, in a few minutes. `sh nvda/test/run.sh`
-tests the driver. See `nvda/README.md`.
+Installers and the add-on are on the repository's Releases page. Changes are listed
+in `CHANGELOG.md`.
 
 ## Legal note
 
