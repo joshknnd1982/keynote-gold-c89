@@ -15,7 +15,7 @@ without a store.
 
 ## State
 
-The APK is built: `keynote-gold-1.1.0.apk` in the 1.1.0 test release on GitHub. One
+The APK is built: `keynote-gold-1.1.0.apk` in the 1.1.0 release on GitHub. One
 file for 64-bit ARM (arm64-v8a) and 32-bit ARM (armeabi-v7a) phones, Android 5.0 and
 later. The app is tested on a desktop computer, and the engine code that is in the APK
 on emulated 64-bit and 32-bit ARM processors (see Test). **Nothing has run on a phone

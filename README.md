@@ -24,6 +24,34 @@ as a self-contained ANSI C (C89) library.
 * **NVDA add-on.** `nvda/` contains a complete NVDA synthesizer driver (see
   below).
 
+## Download
+
+Ready-made files for Windows, NVDA and Android are on the
+[page of the newest release](https://github.com/joshknnd1982/keynote-gold-c89/releases/latest). Direct links to its files:
+
+- [Windows 7 to 11: SAPI 5 voices with the voice manager](https://github.com/joshknnd1982/keynote-gold-c89/releases/latest/download/keynote-gold-sapi5-setup.exe),
+  for 32-bit and 64-bit programs. Windows asks for administrator rights.
+- [Windows XP and Vista: the same SAPI 5 voices](https://github.com/joshknnd1982/keynote-gold-c89/releases/latest/download/keynote-gold-sapi5-setup-xp.exe).
+- [NVDA add-on](https://github.com/joshknnd1982/keynote-gold-c89/releases/latest/download/keynote.nvda-addon), for NVDA 2025.1 and later.
+  Open the file while NVDA runs. For NVDA 2023 and 2024, use
+  [add-on 1.0.0](https://github.com/joshknnd1982/keynote-gold-c89/releases/tag/v1.0.0).
+- [Android app (APK)](https://github.com/joshknnd1982/keynote-gold-c89/releases/latest/download/keynote-gold.apk): a voice for the whole
+  phone, Android 5.0 and later, 64-bit and 32-bit ARM phones. It has not been tried on
+  a phone yet; please say what happens in an
+  [issue](https://github.com/joshknnd1982/keynote-gold-c89/issues).
+
+What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+Every version: [all releases](https://github.com/joshknnd1982/keynote-gold-c89/releases).
+
+More speech engines by the same maker:
+
+- [Infovox 230 Reborn](https://github.com/joshknnd1982/infovox-230-reborn/releases/latest):
+  the Infovox 230 synthesizer, 12 languages, for Windows, NVDA and Android.
+- [Echo GPPC for Windows](https://github.com/joshknnd1982/echogppc-sapi5/releases/latest):
+  the Echo speech synthesizer of the Apple II as a SAPI 5 voice.
+- [Echo GPPC for Android](https://github.com/joshknnd1982/echogppc-android/releases/latest):
+  the Echo as an Android voice, and TTS Tester, an app to try any Android voice.
+
 ## Building
 
 ```sh
@@ -215,10 +243,11 @@ Three engines are built on the library. All use the streaming driver in `driver/
   `sh nvda/build_addon.sh` builds the library for 32-bit and 64-bit NVDA and packs
   the add-on; `python nvda/test/test_driver.py` tests the driver. See `nvda/README.md`.
 - **Android**: `android/`. A text-to-speech engine that Android can use as the
-  phone's voice. The APK is in the test release; it has not run on a phone yet. See
+  phone's voice. The APK is in the release; it has not run on a phone yet. See
   `android/README.md`.
 
-Installers and the add-on are on the repository's Releases page. Changes are listed
+Installers, the add-on and the APK are on the [Releases page](https://github.com/joshknnd1982/keynote-gold-c89/releases/latest) (see
+"Download" above). Changes are listed
 in `CHANGELOG.md`.
 
 ## Legal note
