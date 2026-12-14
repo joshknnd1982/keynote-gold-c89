@@ -1,0 +1,3 @@
+build/
+*.nvda-addon
+__pycache__/

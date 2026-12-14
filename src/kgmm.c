@@ -388,6 +388,13 @@ int kgmm_write_byte(kgmm_t *k, unsigned char b)
     return r;
 }
 
+int kgmm_can_write(kgmm_t *k)
+{
+    if (!k) return 0;
+    activate(k);
+    return ((q_tail() + 1) & 0x7f) != q_head();
+}
+
 int kgmm_write(kgmm_t *k, const void *bytes, size_t n)
 {
     const unsigned char *p = (const unsigned char *)bytes;

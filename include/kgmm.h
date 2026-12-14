@@ -106,6 +106,10 @@ void    kgmm_abort(kgmm_t *k);
  * engine's 128-byte input queue is full it runs the engine until there is
  * room (producing audio through the callback) and continues.             */
 int     kgmm_write_byte(kgmm_t *k, unsigned char b);
+/* Nonzero if the input queue has room: kgmm_write_byte() then takes a byte without
+   running the engine first.  With kgmm_pump() this lets a caller feed text and
+   receive the audio tick by tick instead of in the long stretches kgmm_write() makes. */
+int     kgmm_can_write(kgmm_t *k);
 int     kgmm_write(kgmm_t *k, const void *bytes, size_t n);
 
 /* --- convenience ---------------------------------------------------------
