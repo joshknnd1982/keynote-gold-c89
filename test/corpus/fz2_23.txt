@@ -1,0 +1,8 @@
+say In alternativa, potete impostare JFW 3.0 per usare il suo driver della Keynote Multimedia Software, che vi darà maggiore affidabilità del driver SSIL e vi permetterà di cambiare le sintesi da JFW 3.0. OPERAZIONI CON PROGRAMMI DOS PROBLEMA.
+vol 121
+pump 5
+stop
+sync
+rateparam 78
+sync
+sync

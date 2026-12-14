@@ -1,0 +1,16 @@
+lang 2
+rateparam 0
+say Où est la gare? Elle est près de l'hôtel de ville.
+sync
+rateparam 30
+say Où est la gare? Elle est près de l'hôtel de ville.
+sync
+rateparam 64
+say Où est la gare? Elle est près de l'hôtel de ville.
+sync
+rateparam 100
+say Où est la gare? Elle est près de l'hôtel de ville.
+sync
+rateparam 127
+say Où est la gare? Elle est près de l'hôtel de ville.
+sync

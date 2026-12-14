@@ -1,0 +1,10 @@
+pitch 144
+sync
+rate 14
+sync
+lang 2
+say El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón detrás del palenque de paja. ¿Cuántos años tienes? Tengo treinta y dos.
+text [u92]
+pitch 51
+sync
+sync

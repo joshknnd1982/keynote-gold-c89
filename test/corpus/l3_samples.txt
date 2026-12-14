@@ -1,0 +1,13 @@
+lang 3
+say Guten Tag, wie geht es Ihnen? Sehr gut, danke.
+sync
+say Die Straße ist naß und die Bäume sind grün.
+sync
+say Es ist 15:45 Uhr am 25. Dezember 1999.
+sync
+say Das kostet 1.234,56 DM, ganz schön teuer!
+sync
+say Herr Müller wohnt in der Goethestraße 22.
+sync
+say Fünfundzwanzig Äpfel und dreiundzwanzig Birnen.
+sync

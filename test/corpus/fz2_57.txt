@@ -1,0 +1,10 @@
+lang 3
+sync
+say Cancellate manualmente i file della Keynote GOLD Multimedia come descritto nella sezione 9 di questo file, "Disinstallare Keynote GOLD Multimedia". PROTALK a) Installate Keynote GOLD Multimedia come descritto sopra.
+sync
+say ISTRUZIONI PER IMPOSTARE GLI SCREEN READER ============================================= Questa sezione contiene delle istruzioni per impostare gli screen reader più conosciuti per usare Keynote Gold Multimedia. Con più di 21 anni di esperienza nel lavorare con la gente cieca, sappiamo cosa volete da una grande sintesi vocale. Crediamo che il click venga causato dai driver waveform di Windows. Dopodichè, riavviate il computer.
+sync
+say Dopo quindici minuti di utilizzo, il programma dimostrativo avvisa l' utente e, dopo altri tre minuti, smette di parlare.
+sync
+say Quando viene mostrato lo schermo di benvenuto, premete U per disinstallare. In alternativa, controllate il nostro sito Web per le ultime informazioni su questo prodotto (guardate l' inizio di questo file per l' URL). Copiate il file KNGMM.JLS dalla directory \JFW3 del disco 1 della Keynote GOLD Multimedia nella directory JFW (di solito C:\JFW30), e dopo riavviate JFW.
+sync

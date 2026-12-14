@@ -1,0 +1,13 @@
+say La cigüeña tocaba el saxofón detrás del palenque de paja. Mañana a las 9:30 llegarán 25 personas. ¿Cuántos años tienes? Tengo treinta y dos. ¿Cuántos años tienes? Tengo treinta y dos.
+pump 5
+stop
+rate -70
+say NEW AND CHANGED BEHAVIOR IN THIS RELEASE 13.
+sync
+pitch 105
+sync
+lang 3
+sync
+lang 3
+sync
+sync

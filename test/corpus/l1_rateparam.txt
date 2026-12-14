@@ -1,0 +1,16 @@
+lang 1
+rateparam 0
+say La señora Martínez vive en la calle Mayor, número 22.
+sync
+rateparam 30
+say La señora Martínez vive en la calle Mayor, número 22.
+sync
+rateparam 64
+say La señora Martínez vive en la calle Mayor, número 22.
+sync
+rateparam 100
+say La señora Martínez vive en la calle Mayor, número 22.
+sync
+rateparam 127
+say La señora Martínez vive en la calle Mayor, número 22.
+sync

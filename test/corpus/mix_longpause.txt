@@ -1,0 +1,5 @@
+say Before pause.
+sync
+pump 400
+say After a pause.
+sync

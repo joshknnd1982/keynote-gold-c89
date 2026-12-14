@@ -1,0 +1,22 @@
+lang 1
+vol 127
+say Son las 3:45 de la tarde del 25 de diciembre de 1999.
+sync
+vol 100
+say Son las 3:45 de la tarde del 25 de diciembre de 1999.
+sync
+vol 64
+say Son las 3:45 de la tarde del 25 de diciembre de 1999.
+sync
+vol 20
+say Son las 3:45 de la tarde del 25 de diciembre de 1999.
+sync
+vol 1
+say Son las 3:45 de la tarde del 25 de diciembre de 1999.
+sync
+vol 0
+say Son las 3:45 de la tarde del 25 de diciembre de 1999.
+sync
+vol 127
+say Son las 3:45 de la tarde del 25 de diciembre de 1999.
+sync

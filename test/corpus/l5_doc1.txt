@@ -1,0 +1,3 @@
+lang 5
+say Probleem. Het lukt niet Keynote GOLD Multimedia in Windows 3.1 of 3.11 te laden; er verschijnt een foutboodschap met de tekst "Failure opening sound playback. Cannot open sound playback device....".Er kunnen ook "Insufficient memory to run this application" foutboodschappen verschijnen. Oorzaak. Als het Windows opstartgeluid ingeschakeld is in Windows 3.1 of 3.11 ontstaat er een conflict voor de geluidskaart waardoor Keynote GOLD Multimedia niet kan laden. Oplossing. Schakel het Windows opstartgeluid uit. U kunt dit automatisch doen door Keynote GOLD Multimedia opnieuw te installeren of manueel door Geluid te kiezen van het Configuratiescherm en het Windows Startgeluid bestand met <geen> in te stellen.
+sync

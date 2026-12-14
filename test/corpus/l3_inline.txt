@@ -1,0 +1,106 @@
+lang 3
+text [c0]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [c1]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [c5]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [c9]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [c50]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [e0]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [e1]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [e5]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [e9]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [e50]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [g0]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [g1]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [g5]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [g9]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [g50]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [h0]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [h1]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [h5]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [h9]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [h50]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [l0]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [l1]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [l5]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [l9]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [l50]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [u0]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [u1]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [u5]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [u9]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [u50]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [v0]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [v1]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [v5]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [v9]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync
+text [v50]
+say Das kostet 1.234,56 DM, ganz schön teuer
+sync

@@ -1,0 +1,3 @@
+lang 4
+say La versione dimostrativa della Keynote GOLD Multimedia ha tutte le capacità della versione completa ma limita l' utente ad un periodo di prova di quindici minuti. Dopo quindici minuti di utilizzo, il programma dimostrativo avvisa l' utente e, dopo altri tre minuti, smette di parlare. L' utente può usufruire di altri quindici minuti riavviando Windows.
+sync

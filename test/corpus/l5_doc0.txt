@@ -1,0 +1,3 @@
+lang 5
+say Probleem. De demonstratieversie van Keynote GOLD Multimedia kan onderbroken worden zonder dat de gebruiker eerst gewaarschuwd wordt als de gebruiker niet bij de computer is wanneer de evaluatieperiode van vijftien minuten is verstreken. Oplossing. Onthoud dat dit kan gebeuren en dat Windows opnieuw gestart moet worden om met de evaluatie door te gaan.
+sync

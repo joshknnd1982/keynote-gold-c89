@@ -1,0 +1,106 @@
+lang 4
+text [c0]
+say Costa 1.234,56 lire, è caro!
+sync
+text [c1]
+say Costa 1.234,56 lire, è caro!
+sync
+text [c5]
+say Costa 1.234,56 lire, è caro!
+sync
+text [c9]
+say Costa 1.234,56 lire, è caro!
+sync
+text [c50]
+say Costa 1.234,56 lire, è caro!
+sync
+text [e0]
+say Costa 1.234,56 lire, è caro!
+sync
+text [e1]
+say Costa 1.234,56 lire, è caro!
+sync
+text [e5]
+say Costa 1.234,56 lire, è caro!
+sync
+text [e9]
+say Costa 1.234,56 lire, è caro!
+sync
+text [e50]
+say Costa 1.234,56 lire, è caro!
+sync
+text [g0]
+say Costa 1.234,56 lire, è caro!
+sync
+text [g1]
+say Costa 1.234,56 lire, è caro!
+sync
+text [g5]
+say Costa 1.234,56 lire, è caro!
+sync
+text [g9]
+say Costa 1.234,56 lire, è caro!
+sync
+text [g50]
+say Costa 1.234,56 lire, è caro!
+sync
+text [h0]
+say Costa 1.234,56 lire, è caro!
+sync
+text [h1]
+say Costa 1.234,56 lire, è caro!
+sync
+text [h5]
+say Costa 1.234,56 lire, è caro!
+sync
+text [h9]
+say Costa 1.234,56 lire, è caro!
+sync
+text [h50]
+say Costa 1.234,56 lire, è caro!
+sync
+text [l0]
+say Costa 1.234,56 lire, è caro!
+sync
+text [l1]
+say Costa 1.234,56 lire, è caro!
+sync
+text [l5]
+say Costa 1.234,56 lire, è caro!
+sync
+text [l9]
+say Costa 1.234,56 lire, è caro!
+sync
+text [l50]
+say Costa 1.234,56 lire, è caro!
+sync
+text [u0]
+say Costa 1.234,56 lire, è caro!
+sync
+text [u1]
+say Costa 1.234,56 lire, è caro!
+sync
+text [u5]
+say Costa 1.234,56 lire, è caro!
+sync
+text [u9]
+say Costa 1.234,56 lire, è caro!
+sync
+text [u50]
+say Costa 1.234,56 lire, è caro!
+sync
+text [v0]
+say Costa 1.234,56 lire, è caro!
+sync
+text [v1]
+say Costa 1.234,56 lire, è caro!
+sync
+text [v5]
+say Costa 1.234,56 lire, è caro!
+sync
+text [v9]
+say Costa 1.234,56 lire, è caro!
+sync
+text [v50]
+say Costa 1.234,56 lire, è caro!
+sync

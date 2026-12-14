@@ -1,0 +1,14 @@
+say TABLE OF CONTENTS ================= This document contains the following sections: 1. d) If you are uncomfortable changing the Properties of KS.EXE, you can simply uninstall KeySoft and reinstall it with Keynote GOLD Multimedia running.
+sync
+pump 2
+stop
+sync
+say Mañana a las 9:30 llegarán 25 personas. ¿Cuántos años tienes? Tengo treinta y dos. Mañana a las 9:30 llegarán 25 personas. Mañana a las 9:30 llegarán 25 personas.
+sync
+say El veloz murciélago hindú comía feliz cardillo y kiwi. ¿Cuántos años tienes? Tengo treinta y dos. El veloz murciélago hindú comía feliz cardillo y kiwi.
+sync
+say Mañana a las 9:30 llegarán 25 personas. Mañana a las 9:30 llegarán 25 personas. Mañana a las 9:30 llegarán 25 personas. La cigüeña tocaba el saxofón detrás del palenque de paja.
+vol 77
+rateparam 126
+sync
+sync

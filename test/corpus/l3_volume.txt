@@ -1,0 +1,22 @@
+lang 3
+vol 127
+say Es ist 15:45 Uhr am 25. Dezember 1999.
+sync
+vol 100
+say Es ist 15:45 Uhr am 25. Dezember 1999.
+sync
+vol 64
+say Es ist 15:45 Uhr am 25. Dezember 1999.
+sync
+vol 20
+say Es ist 15:45 Uhr am 25. Dezember 1999.
+sync
+vol 1
+say Es ist 15:45 Uhr am 25. Dezember 1999.
+sync
+vol 0
+say Es ist 15:45 Uhr am 25. Dezember 1999.
+sync
+vol 127
+say Es ist 15:45 Uhr am 25. Dezember 1999.
+sync

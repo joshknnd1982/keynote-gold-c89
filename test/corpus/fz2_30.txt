@@ -1,0 +1,9 @@
+say Some Windows sound device drivers (for example the Toshiba voice modem waveform driver in the Toshiba 480-series laptop PCs) are buggy and incorrectly report their capabilities to Keynote GOLD Multimedia. We shall not be liable to you or to any other person or entity for any direct, indirect, incidental, special or consequential damages whatsoever.
+sync
+say Wählen Sie Keynote GOLD Multimedia als erste, und wählen Sie Ihre bisherige Sprachausgabe als zweite Sprachausgabe. Er verhindert, daß lauffähige Kopien des Programms angefertigt werden können, ausgenommen man installiert es von den originalen Installationsdisketten. Da Keynote GOLD Multimedia und der Keynote SSIL-Treiber eine gemeinsame Ini-Datei benutzen, überschreibt das Installationsprogramm von An Open Book die KEYNOTE.INI von Keynote GOLD Multimedia.
+sync
+pump 5
+stop
+sync
+raw ef6c3ccba9d8a1a86e202d727e0d
+sync

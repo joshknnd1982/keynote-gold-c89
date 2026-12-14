@@ -1,0 +1,8 @@
+lang 1
+say El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón detrás del palenque de paja. El veloz murciélago hindú comía feliz cardillo y kiwi.
+lang 3
+sync
+say À 9 h 30, 25 personnes arriveront. Portez ce vieux whisky au juge blond qui fume. Le cœur déçu mais l'âme plutôt naïve, Louÿs rêva de crapaüter. Quel âge as-tu? J'ai trente-deux ans.
+raw 8d5649f6bf45f7e3ed5de8f999e4ed32f711e8623eb0fa050d
+sync
+sync

@@ -1,0 +1,12 @@
+pitch 104
+sync
+say Wanneer de MS-DOS opdrachtvraag terug is, start u uw computer opnieuw.
+sync
+say Taalkeuze ============ Dit hoofdstuk geldt alleen voor de meertalige versie van Keynote GOLD Multimedia. Licentie overeenkomst en copyright 11. Kies Selecteren Synthesizer van het Bestand menu. JFW 2.0 a) Installeer Keynote GOLD Multimedia zoals hierboven beschreven.
+text [v4]
+sync
+say Ist Ihre bisherige Sprachausgabe eine Keynote GOLD VoiceCard, werfen Sie sie aus, bevor Sie JFW 2.0 neu starten. JFW 3.0 a) Installieren Sie Keynote GOLD Multimedia, wie oben beschrieben.
+vol 30
+sync
+lang 5
+sync

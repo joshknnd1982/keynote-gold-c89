@@ -1,0 +1,3 @@
+lang 3
+say This software is provided on an "as is" basis without warranty of any kind express or implied. However, the medium that this software is supplied on is warranted to be free of defects when in normal use for a period of ninety days from receipt. We shall not be liable to you or to any other person or entity for any direct, indirect, incidental, special or consequential damages whatsoever.
+sync

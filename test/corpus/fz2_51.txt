@@ -1,0 +1,12 @@
+raw cb5d722c7fb2e20d
+vol 65
+sync
+vol 98
+sync
+say Le cœur déçu mais l'âme plutôt naïve, Louÿs rêva de crapaüter. Quel âge as-tu? J'ai trente-deux ans. Le cœur déçu mais l'âme plutôt naïve, Louÿs rêva de crapaüter. À 9 h 30, 25 personnes arriveront.
+sync
+say ASAW a) Installate la Keynote GOLD Multimedia come descritto sopra. La procedura di installazione viene sospesa quando si accede all' unità disco, e quando viene riavviato il computer appare un messaggio di errore: Il programma non è autorizzato ad essere lanciato da questa unità". Per farlo manualmente, avviate il Pannello di Controllo, selezionate Suono, ed impostate il suono di avvio di Windows su <nessuno>. PROTALK a) Installate Keynote GOLD Multimedia come descritto sopra.
+sync
+pitch 81
+sync
+sync

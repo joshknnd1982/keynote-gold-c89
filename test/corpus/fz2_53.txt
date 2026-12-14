@@ -1,0 +1,9 @@
+tone 222 241
+sync
+pitch 89
+rate 52
+pitch 130
+sync
+lang 1
+rate 18
+sync

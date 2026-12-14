@@ -1,0 +1,9 @@
+pitch 75
+sync
+lang 0
+sync
+pitch 52
+rateparam 107
+text [u105]
+sync
+sync

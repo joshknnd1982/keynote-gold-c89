@@ -1,0 +1,5 @@
+lang 0
+rate -40
+pitch 69
+say òvsdäçñüß añqmkbòqqeáv määéßgwùa rjewlk qqì hòè.
+sync

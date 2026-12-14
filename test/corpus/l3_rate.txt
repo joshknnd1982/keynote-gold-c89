@@ -1,0 +1,20 @@
+lang 3
+rate -69
+say Guten Tag, wie geht es Ihnen? Sehr gut, danke.
+sync
+rate -40
+say Guten Tag, wie geht es Ihnen? Sehr gut, danke.
+sync
+rate 0
+say Guten Tag, wie geht es Ihnen? Sehr gut, danke.
+sync
+rate 50
+say Guten Tag, wie geht es Ihnen? Sehr gut, danke.
+sync
+rate 120
+say Guten Tag, wie geht es Ihnen? Sehr gut, danke.
+sync
+rate 200
+say Guten Tag, wie geht es Ihnen? Sehr gut, danke.
+sync
+rate 0

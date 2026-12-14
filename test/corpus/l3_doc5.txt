@@ -1,0 +1,3 @@
+lang 3
+say Herzlichen Glückwunsch zur Wahl von Keynote GOLD Multimedia von Pulse Data International Limited. Wenn Sie Keynote GOLD Multimedia zusammen mit einem Screen Reader auf Ihrem Computer installieren, werden Sie eine integrierte Lösung für Ihre Sprachanforderungen haben.
+sync

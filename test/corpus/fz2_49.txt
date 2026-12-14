@@ -1,0 +1,11 @@
+lang 2
+pitch 160
+sync
+say This appears to be a bug in JFW. Installation procedure stops and speaks "Installation error.
+pitch 98
+say De spraak is zacht vergeleken bij andere multimedia geluiden.
+sync
+pump 1
+stop
+pitch 144
+sync

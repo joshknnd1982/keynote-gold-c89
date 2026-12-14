@@ -1,0 +1,9 @@
+vol 33
+sync
+say El veloz murciélago hindú comía feliz cardillo y kiwi. Mañana a las 9:30 llegarán 25 personas. La cigüeña tocaba el saxofón detrás del palenque de paja.
+sync
+tone 131 1185
+sync
+say Keynote GOLD Multimedia is the latest generation in the Keynote range of synthesizers - widely acclaimed for their pronunciation accuracy and responsiveness. Installation procedure stops and speaks "Installation error. c) If your original synthesizer is a Keynote GOLD SA, Keynote GOLD PC or something else, use a text editor like Notepad or WordPad to edit the file WINEYES.INI in the WINEYES directory on your hard drive.
+sync
+sync

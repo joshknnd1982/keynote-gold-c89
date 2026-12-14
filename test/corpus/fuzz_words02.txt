@@ -1,0 +1,5 @@
+lang 5
+rate 50
+pitch 54
+say amägqüß ìkójçnh ßgùás mùcxúím ùmáfahñhhnáß.
+sync

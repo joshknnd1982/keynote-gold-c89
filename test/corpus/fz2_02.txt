@@ -1,0 +1,11 @@
+text [g120]
+lang 0
+sync
+vol 107
+sync
+vol 22
+sync
+pump 4
+stop
+sync
+sync

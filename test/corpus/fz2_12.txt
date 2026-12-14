@@ -1,0 +1,12 @@
+lang 1
+lang 0
+sync
+rateparam 97
+sync
+say Tot nu niet gevonden. U hoort klikkende geluiden als de spraak wordt uitgeschakeld d.m.v.
+pump 3
+stop
+say Of u gaat door en stelt Window-Eyes in op het gebruik van zijn Keynote Multimedia stuurprogramma, wat misschien een beter respons geeft dan het gebruik van het VoiceCard stuurprogramma. c) Als uw oorspronkelijke sythesizer een Keynote GOLD SA, Keynote GOLD PC of iets anders is, installeert u Protalk opnieuw en selecteert Keynote VoiceCard of Keynote Multimedia bij de vraag welke synthesizer u wil gebruiken. Dan start u KeySoft opnieuw. Voer het Windows opstartgeluid niet manueel in, want dan kan Keynote GOLD Multimedia niet loaden.
+sync
+raw 0676c03178e3295255e3bf81a017cb0a995143059297943ffcda2514b553a2aba711c08a740d
+sync

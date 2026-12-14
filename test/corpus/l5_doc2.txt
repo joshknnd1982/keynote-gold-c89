@@ -1,0 +1,3 @@
+lang 5
+say Om de talen die Keynote GOLD Multimedia in het geheugen laadt te veranderen, bewerkt u het KEYNOTE.INI bestand in de Windows directory m.b.v. een tekstbewerker zoals Notepad. Zoek het deel met de kop "[All]"en zoek in dit deel de regel die begint met "Languages=". Na "=" in deze regel volgt een lijst met talen. Verwijder talen van deze lijst, of voeg er talen aan toe totdat alleen dié talen op de lijst staan die u in het geheugen wil hebben. Opmerkingenregels (beginnen met ";") in KEYNOTE.INI hebben een lijst van de beschikbare talen.
+sync

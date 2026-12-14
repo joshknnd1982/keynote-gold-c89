@@ -1,0 +1,20 @@
+lang 0
+pitch 45
+say Dr. Smith lives at 221B Baker St., London.
+sync
+pitch 60
+say Dr. Smith lives at 221B Baker St., London.
+sync
+pitch 80
+say Dr. Smith lives at 221B Baker St., London.
+sync
+pitch 101
+say Dr. Smith lives at 221B Baker St., London.
+sync
+pitch 126
+say Dr. Smith lives at 221B Baker St., London.
+sync
+pitch 200
+say Dr. Smith lives at 221B Baker St., London.
+sync
+pitch 80

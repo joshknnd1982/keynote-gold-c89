@@ -1,0 +1,3 @@
+# several [iN] index marks (original engine lengthens one pause by 264 samples)
+say [r0][e3][v1][f80][h0][u0][n10,0][~1,0] Word number 0. [i2]Word number 1. [i3]Word number 2. [i4]Word number 3. [i5]Word number 4. Word number 5. Word number 6. Word number 7. Word number 8. Word number 9. Word number 10. Word number 11. ~|
+sync

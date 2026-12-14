@@ -1,0 +1,5 @@
+say If the Windows start-up sound is enabled in Windows 3.1 or 3.11, a conflict for the sound card prevents Keynote GOLD Multimedia from loading. By not loading unwanted languages into memory, you can reduce the usage of memory and not have to cycle through unwanted languages when you change the current language in your accessibility programs. Uninstall procedure does not remove Keynote GOLD Multimedia from the computer.
+raw 5a82f528c7d3859bf500580f80765809517199820d
+sync
+pitch 71
+sync

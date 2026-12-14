@@ -1,0 +1,12 @@
+raw e45a65ffac9ee53e0018adc9817a999b2e421a24a7ad635c74dc586b0d
+sync
+lang 0
+sync
+say Nachdem der Wilkommensbildschirm erschienen ist, drücken Sie u zum Deinstallieren. Stellen Sie wie oben beschrieben sicher, daß Sie die neueste Version des Keynote SSIL-Treibers verwenden, und fügen dann entsprechend in der [SSIL]-Sektion von KEYNOTE.INI die Zeile SynthType=GoldPC, SynthType=GoldSA oder SynthType=GoldVC ein. BEHEBUNG: Halten Sie die Umschalt-Taste gedrückt, wenn Sie die Pfeiltasten benutzen.
+sync
+vol 70
+rate -26
+sync
+lang 5
+sync
+sync

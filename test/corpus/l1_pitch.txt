@@ -1,0 +1,20 @@
+lang 1
+pitch 45
+say El niño comió una manzana en el jardín.
+sync
+pitch 60
+say El niño comió una manzana en el jardín.
+sync
+pitch 80
+say El niño comió una manzana en el jardín.
+sync
+pitch 101
+say El niño comió una manzana en el jardín.
+sync
+pitch 126
+say El niño comió una manzana en el jardín.
+sync
+pitch 200
+say El niño comió una manzana en el jardín.
+sync
+pitch 80

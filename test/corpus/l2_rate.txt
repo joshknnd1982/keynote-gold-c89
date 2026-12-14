@@ -1,0 +1,20 @@
+lang 2
+rate -69
+say Bonjour, comment ça va? Très bien, merci.
+sync
+rate -40
+say Bonjour, comment ça va? Très bien, merci.
+sync
+rate 0
+say Bonjour, comment ça va? Très bien, merci.
+sync
+rate 50
+say Bonjour, comment ça va? Très bien, merci.
+sync
+rate 120
+say Bonjour, comment ça va? Très bien, merci.
+sync
+rate 200
+say Bonjour, comment ça va? Très bien, merci.
+sync
+rate 0

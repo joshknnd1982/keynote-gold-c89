@@ -1,0 +1,106 @@
+lang 2
+text [c0]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [c1]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [c5]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [c9]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [c50]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [e0]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [e1]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [e5]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [e9]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [e50]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [g0]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [g1]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [g5]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [g9]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [g50]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [h0]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [h1]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [h5]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [h9]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [h50]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [l0]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [l1]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [l5]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [l9]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [l50]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [u0]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [u1]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [u5]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [u9]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [u50]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [v0]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [v1]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [v5]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [v9]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+text [v50]
+say Ça coûte 1 234,56 francs, c'est cher!
+sync

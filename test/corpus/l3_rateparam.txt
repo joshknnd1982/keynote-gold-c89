@@ -1,0 +1,16 @@
+lang 3
+rateparam 0
+say Herr Müller wohnt in der Goethestraße 22.
+sync
+rateparam 30
+say Herr Müller wohnt in der Goethestraße 22.
+sync
+rateparam 64
+say Herr Müller wohnt in der Goethestraße 22.
+sync
+rateparam 100
+say Herr Müller wohnt in der Goethestraße 22.
+sync
+rateparam 127
+say Herr Müller wohnt in der Goethestraße 22.
+sync

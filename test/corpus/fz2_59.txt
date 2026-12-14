@@ -1,0 +1,10 @@
+pitch 113
+sync
+pitch 129
+lang 4
+text [e107]
+pitch 32
+lang 2
+sync
+say To restore the most recently backed up file, copy <filename>.BK1 over <filename>.INI.
+sync

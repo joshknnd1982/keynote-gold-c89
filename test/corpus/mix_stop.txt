@@ -1,0 +1,13 @@
+say This is a long sentence that will be cut off before it has finished speaking.
+pump 1
+stop
+say Second sentence.
+pump 2
+stop
+stop
+say Third.
+sync
+say Fourth sentence is long enough to be interrupted halfway.
+pump 3
+stop
+sync

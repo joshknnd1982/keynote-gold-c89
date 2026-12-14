@@ -1,0 +1,10 @@
+say Uw softwareversie en serienummer controleren 9. Window-Eyes 2.0 a) Installeer Keynote Gold Multimedia zoals hierboven beschreven. Windows Bestandsbeheer verwijdert u de volgende bestanden uit de Windows Systeem directory als ze er liggen: KNGMM.DLL, KNGMML.EXE, VKNGMMD.386, VKNGMMD.VXD, KGMTTS.DLL, KGMENG.DLL, KGMDUT.DLL, KGMFRN.DLL, KGMGRM.DLL, KGMITL.DLL, and KGMSPN.DLL. Na installatie van JFW 3.00.75 om met Keynote GOLD Multimedia te gebruiken (en "Keynote Multimedia Software" is gekozen tijdens het installeren), vindt JFW Keynote GOLD Multimedia niet en laadt niet.
+sync
+say Dan drukt u op V om te verwijderen. Start uw computer opnieuw op in MS-DOS modus.
+lang 2
+sync
+vol 117
+sync
+say Hoe kunt u bestellen 6. Als u, nadat u de demonstratieversie van Keynote GOLD Multimedia geëvalueerd hebt, terug wil naar uw standaard synthesizer, moet u uw schermlezer of andere toegankelijkheidssoftware instellen om uw standaard synthesizer te gebruiken en u moet Keynote GOLD Multimedia verwijderen.
+say Per farlo manualmente, avviate il Pannello di Controllo, selezionate Suono, ed impostate il suono di avvio di Windows su <nessuno>.
+sync

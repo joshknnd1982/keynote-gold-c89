@@ -1,0 +1,6 @@
+raw b2ed56afbe7c6b8e8e7134f740f38e83eb586e9b0eeb8f09ba07c1418b2e47c75dbe0d
+sync
+say Su alcuni computer la procedura di installazione riavvia il computer, invece di riavviare solo Windows come dovrebbe fare.
+sync
+say Quel âge as-tu? J'ai trente-deux ans. Portez ce vieux whisky au juge blond qui fume. Portez ce vieux whisky au juge blond qui fume. Quel âge as-tu? J'ai trente-deux ans.
+sync

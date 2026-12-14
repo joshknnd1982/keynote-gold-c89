@@ -1,0 +1,22 @@
+lang 0
+vol 127
+say On 12/25/1999 at 3:45 p.m. it cost $1,234.56 -- or about 45%!
+sync
+vol 100
+say On 12/25/1999 at 3:45 p.m. it cost $1,234.56 -- or about 45%!
+sync
+vol 64
+say On 12/25/1999 at 3:45 p.m. it cost $1,234.56 -- or about 45%!
+sync
+vol 20
+say On 12/25/1999 at 3:45 p.m. it cost $1,234.56 -- or about 45%!
+sync
+vol 1
+say On 12/25/1999 at 3:45 p.m. it cost $1,234.56 -- or about 45%!
+sync
+vol 0
+say On 12/25/1999 at 3:45 p.m. it cost $1,234.56 -- or about 45%!
+sync
+vol 127
+say On 12/25/1999 at 3:45 p.m. it cost $1,234.56 -- or about 45%!
+sync

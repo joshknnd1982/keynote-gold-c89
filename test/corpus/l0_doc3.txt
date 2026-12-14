@@ -1,0 +1,3 @@
+lang 0
+say RAM Minimum: 4MB for Windows 3.1 and Windows 3.11 8MB for Windows 95 Recommended: 8MB for Windows 3.1 and Windows 3.11 16MB for Windows 95 (includes the RAM needed for the operating system)
+sync

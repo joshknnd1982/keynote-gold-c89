@@ -1,0 +1,20 @@
+lang 1
+rate -69
+say Hola, ¿cómo estás? Muy bien, gracias.
+sync
+rate -40
+say Hola, ¿cómo estás? Muy bien, gracias.
+sync
+rate 0
+say Hola, ¿cómo estás? Muy bien, gracias.
+sync
+rate 50
+say Hola, ¿cómo estás? Muy bien, gracias.
+sync
+rate 120
+say Hola, ¿cómo estás? Muy bien, gracias.
+sync
+rate 200
+say Hola, ¿cómo estás? Muy bien, gracias.
+sync
+rate 0

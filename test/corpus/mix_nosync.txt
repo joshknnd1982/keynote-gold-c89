@@ -1,0 +1,6 @@
+say One.
+say Two.
+say Three.
+say Four.
+say Five.
+sync

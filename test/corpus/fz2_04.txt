@@ -1,0 +1,6 @@
+say Wenn Sie die SSIL-Schnittstelle mit JFW 3.0 in einer Version früher als 3.0.82 verwenden wollen, müssen Sie die Datei KEYNOTE.INI aus dem KEYNOTE-Verzeichnis der Keynote GOLD Multimedia Diskette 1 ins JFW30-Verzeichnis Ihrer Festplatte kopieren. BEHEBUNG: Seien Sie sich bewußt, daß dies auftreten kann, und daß Windows neu gestartet werden muß, um die Tests fortzusetzen.
+sync
+rateparam 59
+lang 2
+sync
+sync

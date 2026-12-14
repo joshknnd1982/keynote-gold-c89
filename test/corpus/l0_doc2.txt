@@ -1,0 +1,3 @@
+lang 0
+say The demonstration version of Keynote GOLD Multimedia has all the capabilities of the full version but limits the user to a fifteen-minute evaluation period. After fifteen minutes of use, the demonstration program warns the user then, after a further three minutes, stop speaking. The user can obtain further evaluation periods of fifteen minutes by restarting Windows.
+sync

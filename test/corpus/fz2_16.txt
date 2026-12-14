@@ -1,0 +1,7 @@
+tone 202 1953
+sync
+say Le cœur déçu mais l'âme plutôt naïve, Louÿs rêva de crapaüter. Portez ce vieux whisky au juge blond qui fume.
+pitch 121
+say El veloz murciélago hindú comía feliz cardillo y kiwi. El veloz murciélago hindú comía feliz cardillo y kiwi.
+sync
+sync

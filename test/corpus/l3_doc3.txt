@@ -1,0 +1,3 @@
+lang 3
+say PROBLEM: Beim Buchstabieren eines Wortes mit der Buchstabiere-Wort Taste von JFW 2.0 gibt es manchmal Pausen, die bis zu einige Sekunden lang werden können, nach dem Sprechen jedes Buchstabens. GRUND: Dies ist ein Fehler in JFW 2.0, der SSIL Sprachausgaben betrifft. Der Fehler wurde in JFW 3.0 beseitigt.
+sync

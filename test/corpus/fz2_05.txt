@@ -1,0 +1,4 @@
+rateparam 2
+lang 1
+sync
+sync

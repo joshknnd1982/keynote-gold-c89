@@ -1,0 +1,20 @@
+lang 4
+rate -69
+say Buongiorno, come stai? Molto bene, grazie.
+sync
+rate -40
+say Buongiorno, come stai? Molto bene, grazie.
+sync
+rate 0
+say Buongiorno, come stai? Molto bene, grazie.
+sync
+rate 50
+say Buongiorno, come stai? Molto bene, grazie.
+sync
+rate 120
+say Buongiorno, come stai? Molto bene, grazie.
+sync
+rate 200
+say Buongiorno, come stai? Molto bene, grazie.
+sync
+rate 0

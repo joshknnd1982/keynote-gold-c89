@@ -1,0 +1,22 @@
+lang 5
+vol 127
+say Het is 15:45 uur op 25 december 1999.
+sync
+vol 100
+say Het is 15:45 uur op 25 december 1999.
+sync
+vol 64
+say Het is 15:45 uur op 25 december 1999.
+sync
+vol 20
+say Het is 15:45 uur op 25 december 1999.
+sync
+vol 1
+say Het is 15:45 uur op 25 december 1999.
+sync
+vol 0
+say Het is 15:45 uur op 25 december 1999.
+sync
+vol 127
+say Het is 15:45 uur op 25 december 1999.
+sync

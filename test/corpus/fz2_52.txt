@@ -1,0 +1,6 @@
+lang 0
+sync
+vol 49
+say If your original synthesizer is a Keynote GOLD VoiceCard, eject it before restarting your computer. To get this information, run the Keynote GOLD Multimedia loader program, C:\WINDOWS\SYSTEM\KNGMML.EXE. If a screen reader and existing synthesizer are present when installing Keynote GOLD Multimedia, the wavefiles and screen reader speech may conflict with each other. However, the medium that this software is supplied on is warranted to be free of defects when in normal use for a period of ninety days from receipt.
+rate -66
+sync

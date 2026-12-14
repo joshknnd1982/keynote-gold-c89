@@ -1,0 +1,9 @@
+vol 97
+say Mañana a las 9:30 llegarán 25 personas.
+lang 1
+say Riavviate Windows e, usando il File Manager di Windows, cancellate le righe seguenti dalla directory di sistema di Windows se sono presenti: KNGMM.DLL, KNGMML.EXE, VKNGMMD.386, VKNGMMD.VXD, KGMTTS.DLL, KGMENG.DLL, KGMDUT.DLL, KGMFRN.DLL, KGMGRM.DLL, KGMITL.DLL, e KGMSPN.DLL. DISINSTALLARE KEYNOTE GOLD MULTIMEDIA 10. Durante l' installazione della Keynote GOLD Multimedia, la lingua predefinita viene impostata in base alla lingua usata da Windows.
+rate 51
+sync
+lang 5
+sync
+sync

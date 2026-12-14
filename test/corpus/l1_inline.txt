@@ -1,0 +1,106 @@
+lang 1
+text [c0]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [c1]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [c5]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [c9]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [c50]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [e0]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [e1]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [e5]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [e9]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [e50]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [g0]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [g1]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [g5]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [g9]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [g50]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [h0]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [h1]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [h5]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [h9]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [h50]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [l0]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [l1]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [l5]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [l9]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [l50]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [u0]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [u1]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [u5]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [u9]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [u50]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [v0]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [v1]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [v5]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [v9]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+text [v50]
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync

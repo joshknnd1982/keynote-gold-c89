@@ -1,0 +1,3 @@
+lang 5
+say Probleem. Bij MasterTouch slaat de computer bij het in- en uitgaan van Windows of bij het indrukken van ALT-TAB om naar Windows te gaan soms op slot. Het gedrag van MasterTouch is soms instabiel. Oplossing. We raden u af MasterTouch te gebruiken met Keynote GOLD Multimedia totdat Keynote GOLD Multimedia volledig geschikt gemaakt is voor DOS schermlezers.
+sync

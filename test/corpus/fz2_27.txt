@@ -1,0 +1,4 @@
+say A volte, il comportamento di MasterTouch è instabile. COME DARE UN RISCONTRO ========================= Se avete commenti o domande da fare su questo nuovo prodotto, ci piacerebbe sentirlo da voi.
+tone 41 364
+sync
+sync

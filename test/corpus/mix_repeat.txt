@@ -1,0 +1,10 @@
+say Hello.
+say Hello.
+say Hello.
+sync
+say Hello.
+sync
+say Hello.
+sync
+say Hello.
+sync

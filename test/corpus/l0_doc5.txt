@@ -1,0 +1,3 @@
+lang 0
+say PROBLEM. When using JFW 3 to screen-read in a DOS box on a Toshiba laptop, the arrow keys behave as though the Shift key was held down, i.e. they produce numbers rather than moving the cursor. CAUSE. This appears to be a bug in JFW. ACTION. Hold the Shift key down when using the arrow keys.
+sync

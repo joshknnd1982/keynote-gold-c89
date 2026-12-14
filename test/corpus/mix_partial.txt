@@ -1,0 +1,5 @@
+text Unterminated text without CR
+pump 10
+text  continues here
+raw 0d
+sync

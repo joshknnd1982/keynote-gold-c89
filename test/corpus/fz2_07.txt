@@ -1,0 +1,11 @@
+raw c497e029e0d7832396a4f44183dc94d15190c20d
+pump 5
+stop
+vol 97
+sync
+lang 0
+say Mañana a las 9:30 llegarán 25 personas. ¿Cuántos años tienes? Tengo treinta y dos.
+say Mañana a las 9:30 llegarán 25 personas. ¿Cuántos años tienes? Tengo treinta y dos. El veloz murciélago hindú comía feliz cardillo y kiwi. El veloz murciélago hindú comía feliz cardillo y kiwi.
+rate 187
+sync
+sync

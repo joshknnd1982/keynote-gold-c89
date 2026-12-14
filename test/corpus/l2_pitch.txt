@@ -1,0 +1,20 @@
+lang 2
+pitch 45
+say L'élève a lu le livre à l'école.
+sync
+pitch 60
+say L'élève a lu le livre à l'école.
+sync
+pitch 80
+say L'élève a lu le livre à l'école.
+sync
+pitch 101
+say L'élève a lu le livre à l'école.
+sync
+pitch 126
+say L'élève a lu le livre à l'école.
+sync
+pitch 200
+say L'élève a lu le livre à l'école.
+sync
+pitch 80

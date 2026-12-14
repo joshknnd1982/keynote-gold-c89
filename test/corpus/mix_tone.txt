@@ -1,0 +1,13 @@
+tone 100 440
+sync
+tone 500 1000
+say Beep done.
+sync
+tone 50 3000
+tone 50 200
+sync
+tone 0 1000
+tone 12750 39
+pump 5
+stop
+sync

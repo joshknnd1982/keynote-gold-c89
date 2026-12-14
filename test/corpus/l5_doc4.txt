@@ -1,0 +1,3 @@
+lang 5
+say Zoals alle software heeft Keynote GOLD Multimedia een paar bugs die niet meer op tijd voor de huidige uitgave konden worden opgelost. We gaan door met het oplossen van de bugs en wanneer beschikbaar, worden de herzieningen waardoor de bugs opgelost worden op onze web site geplaatst, die u dan kunt downloaden (zie bovenaan blz. 1 voor de URL van onze web site).
+sync

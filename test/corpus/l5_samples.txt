@@ -1,0 +1,13 @@
+lang 5
+say Goedendag, hoe gaat het? Heel goed, dank u.
+sync
+say Het meisje leest een boek in de tuin.
+sync
+say Het is 15:45 uur op 25 december 1999.
+sync
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+say Waar is het station? Het is vlak bij het hotel.
+sync
+say Tweeëntwintig kinderen speelden op het plein.
+sync

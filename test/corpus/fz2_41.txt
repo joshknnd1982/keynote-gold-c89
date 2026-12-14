@@ -1,0 +1,12 @@
+text [h44]
+sync
+say If it is older than the copy of KEYNOTE.DLL in the \KEYNOTE directory of Keynote GOLD Multimedia Disk 1, then you must update your copy.
+say d) Se volete impostare JFW 3.0 manualmente per usare Keynote GOLD Multimedia come prima sintesi, usate un editor di testo come Blocco Note o WordPad per modificare il JFW.INI nella directory JFW30. Queste voci alternative sono implementate solo in inglese.
+sync
+lang 1
+sync
+raw 1d5a692c2ac35edf4b6bda98362a23a9f94976270d
+sync
+rate 69
+sync
+sync

@@ -1,0 +1,9 @@
+vol 14
+vol 103
+lang 5
+sync
+lang 5
+text [g77]
+lang 0
+sync
+sync

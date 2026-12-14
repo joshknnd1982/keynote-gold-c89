@@ -1,0 +1,9 @@
+say b) Ist Ihre bisherige Sprachausgabe eine Keynote GOLD VoiceCard, Keynote GOLD SA oder Keynote GOLD PC, stellen Sie wie oben beschrieben sicher, daﬂ Sie die neueste Version des Keynote SSIL-Treibers verwenden, und starten Sie JFW 2.0 neu. Starten Sie nun KeySoft neu. Keynote GOLD Multimedia unter Windows 3.1 oder Windows 3.11 installieren a) Legen Sie die Keynote GOLD Multimedia Diskette 1 in Laufwerk A:. GRUND: Dies passiert durch ein Zusammenspiel von Windows, Keynote GOLD Multimedia und JFW 3.0, wenn JFW 3.0 so eingerichtet ist, daﬂ es zuerst startet.
+sync
+rate -42
+sync
+lang 3
+pitch 87
+raw 3d82081fab46b703e4f35ce931391bc8895627ebc80d
+sync
+sync

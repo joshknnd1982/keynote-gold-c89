@@ -1,0 +1,16 @@
+lang 4
+rateparam 0
+say Dov'è la stazione? È vicino all'albergo.
+sync
+rateparam 30
+say Dov'è la stazione? È vicino all'albergo.
+sync
+rateparam 64
+say Dov'è la stazione? È vicino all'albergo.
+sync
+rateparam 100
+say Dov'è la stazione? È vicino all'albergo.
+sync
+rateparam 127
+say Dov'è la stazione? È vicino all'albergo.
+sync

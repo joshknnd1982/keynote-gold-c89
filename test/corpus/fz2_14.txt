@@ -1,0 +1,6 @@
+say PROBLEM: Die "Big" und "Small" Stimmen machen merkwürdige Geräusche bei anderen Sprachen als Englisch. BEHEBUNG: Seien Sie sich bewußt, daß dies auftreten kann, und daß Windows neu gestartet werden muß, um die Tests fortzusetzen. Jedesmal, wenn Keynote GOLD Multimedia installiert wird, wird ein Backup der Dateien <DATEINAME>.INI als <DATEINAME>.BK1, <DATEINAME>.BK2 usw. Ist Ihre bisherige Sprachausgabe eine Keynote GOLD VoiceCard, werfen Sie sie aus, bevor Sie An Open Book neu starten.
+sync
+say Le cœur déçu mais l'âme plutôt naïve, Louÿs rêva de crapaüter. Portez ce vieux whisky au juge blond qui fume. Portez ce vieux whisky au juge blond qui fume. Portez ce vieux whisky au juge blond qui fume.
+sync
+pitch 42
+sync

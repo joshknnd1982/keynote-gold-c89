@@ -1,0 +1,11 @@
+say À 9 h 30, 25 personnes arriveront. Le cœur déçu mais l'âme plutôt naïve, Louÿs rêva de crapaüter. Quel âge as-tu? J'ai trente-deux ans. Le cœur déçu mais l'âme plutôt naïve, Louÿs rêva de crapaüter.
+lang 3
+sync
+say een tekstbewerker zoals Notepad. Instructies voor het verwijderen van Keynote GOLD Multimedia vindt u verderop. De installatie van An Open Book versie 3 verwijdert de instellingen van Keynote GOLD Multimedia in KEYNOTE.INI in de Windows directory. Verwijder de Keynote GOLD Multimedia bestanden manueel zoals beschreven in hoofdstuk 9 van dit Lees me bestand, "Keynote GOLD Multimedia verwijderen".
+sync
+rateparam 5
+sync
+say Selezionate Keynote Multi Media Software per prima, e dopo selezionate la vostra sintesi originale come seconda.
+vol 105
+sync
+sync

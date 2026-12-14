@@ -1,0 +1,12 @@
+text [h40]
+sync
+pitch 89
+sync
+vol 116
+sync
+say La cigüeña tocaba el saxofón detrás del palenque de paja. Mañana a las 9:30 llegarán 25 personas. El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón detrás del palenque de paja.
+say Keynote GOLD Multimedia in Windows 3.1 of Windows 3.11 installeren: a) Plaats de Keynote GOLD Multimedia diskette 1 in diskettestation A.. Of waardeer JFW op naar de 3.00.83 versie of later.
+lang 0
+rate 143
+sync
+sync

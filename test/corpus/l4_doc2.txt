@@ -1,0 +1,3 @@
+lang 4
+say Keynote GOLD Multimedia Demo include un programma di disinstallazione. Per disinstallare la Keynote GOLD Multimedia Demo, lanciate UNINSTAL.EXE dal disco di installazione 1, o dalla stessa directory da dove avete lanciato INSTALL.EXE se avete scaricato una copia della Keynote GOLD Multimedia Demo. Dopo, premete U per disinstallare.
+sync

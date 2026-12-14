@@ -1,0 +1,3 @@
+lang 4
+say Pulse Data International Limited vi garantisce una licenza non esclusiva ad usare la versione dimostrativa della sintesi Keynote GOLD Software gratuitamente fino al 31 agosto 1998. Siete anche liberi di copiare questo software dimostrativo per voi o per altre persone purchè contengano interamente tutta la documentazione originale del software compreso questo accordo di licenza.
+sync

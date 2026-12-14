@@ -1,0 +1,106 @@
+lang 0
+text [c0]
+say I read the book; then I read it again.
+sync
+text [c1]
+say I read the book; then I read it again.
+sync
+text [c5]
+say I read the book; then I read it again.
+sync
+text [c9]
+say I read the book; then I read it again.
+sync
+text [c50]
+say I read the book; then I read it again.
+sync
+text [e0]
+say I read the book; then I read it again.
+sync
+text [e1]
+say I read the book; then I read it again.
+sync
+text [e5]
+say I read the book; then I read it again.
+sync
+text [e9]
+say I read the book; then I read it again.
+sync
+text [e50]
+say I read the book; then I read it again.
+sync
+text [g0]
+say I read the book; then I read it again.
+sync
+text [g1]
+say I read the book; then I read it again.
+sync
+text [g5]
+say I read the book; then I read it again.
+sync
+text [g9]
+say I read the book; then I read it again.
+sync
+text [g50]
+say I read the book; then I read it again.
+sync
+text [h0]
+say I read the book; then I read it again.
+sync
+text [h1]
+say I read the book; then I read it again.
+sync
+text [h5]
+say I read the book; then I read it again.
+sync
+text [h9]
+say I read the book; then I read it again.
+sync
+text [h50]
+say I read the book; then I read it again.
+sync
+text [l0]
+say I read the book; then I read it again.
+sync
+text [l1]
+say I read the book; then I read it again.
+sync
+text [l5]
+say I read the book; then I read it again.
+sync
+text [l9]
+say I read the book; then I read it again.
+sync
+text [l50]
+say I read the book; then I read it again.
+sync
+text [u0]
+say I read the book; then I read it again.
+sync
+text [u1]
+say I read the book; then I read it again.
+sync
+text [u5]
+say I read the book; then I read it again.
+sync
+text [u9]
+say I read the book; then I read it again.
+sync
+text [u50]
+say I read the book; then I read it again.
+sync
+text [v0]
+say I read the book; then I read it again.
+sync
+text [v1]
+say I read the book; then I read it again.
+sync
+text [v5]
+say I read the book; then I read it again.
+sync
+text [v9]
+say I read the book; then I read it again.
+sync
+text [v50]
+say I read the book; then I read it again.
+sync

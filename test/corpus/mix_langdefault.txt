@@ -1,0 +1,9 @@
+lang 3
+say Deutsch.
+raw 01f0
+say Default?
+raw 01e0
+say Current.
+raw 01ee 01e5
+say Mixed.
+sync

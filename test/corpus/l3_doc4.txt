@@ -1,0 +1,3 @@
+lang 3
+say Während der Installation von Keynote GOLD Multimedia wird die Standardsprache automatisch auf Ihre Windows Sprache gesetzt. Dies können Sie in jede der sechs verfügbaren Sprachen ändern.
+sync

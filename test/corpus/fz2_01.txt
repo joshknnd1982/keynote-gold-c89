@@ -1,0 +1,11 @@
+rate 156
+say Portez ce vieux whisky au juge blond qui fume.
+sync
+vol 68
+vol 92
+tone 473 2224
+pump 1
+stop
+sync
+rate 2
+sync

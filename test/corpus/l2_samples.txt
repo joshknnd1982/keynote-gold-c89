@@ -1,0 +1,13 @@
+lang 2
+say Bonjour, comment ça va? Très bien, merci.
+sync
+say L'élève a lu le livre à l'école.
+sync
+say Il est 15 h 45, le 25 décembre 1999.
+sync
+say Ça coûte 1 234,56 francs, c'est cher!
+sync
+say Où est la gare? Elle est près de l'hôtel de ville.
+sync
+say Les enfants jouent dans le jardin après l'école.
+sync

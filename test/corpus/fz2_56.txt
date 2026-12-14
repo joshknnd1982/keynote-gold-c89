@@ -1,0 +1,11 @@
+lang 3
+pitch 30
+sync
+text [e106]
+sync
+lang 3
+sync
+lang 1
+sync
+pitch 145
+sync

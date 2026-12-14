@@ -1,0 +1,15 @@
+lang 2
+say a
+say B
+say z
+say Q
+say 0
+say 9
+say .
+say ,
+say ?
+say !
+say ;
+say :
+say -
+sync

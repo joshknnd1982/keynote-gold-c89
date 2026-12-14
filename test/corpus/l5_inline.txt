@@ -1,0 +1,106 @@
+lang 5
+text [c0]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [c1]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [c5]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [c9]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [c50]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [e0]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [e1]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [e5]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [e9]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [e50]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [g0]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [g1]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [g5]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [g9]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [g50]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [h0]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [h1]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [h5]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [h9]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [h50]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [l0]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [l1]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [l5]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [l9]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [l50]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [u0]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [u1]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [u5]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [u9]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [u50]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [v0]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [v1]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [v5]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [v9]
+say Dat kost ƒ 1.234,56, erg duur!
+sync
+text [v50]
+say Dat kost ƒ 1.234,56, erg duur!
+sync

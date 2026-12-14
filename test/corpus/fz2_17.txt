@@ -1,0 +1,7 @@
+rate 237
+sync
+say U mag de software niet huren, leasen, aandeelbelangen verlenen aan of op andere manieren rechten van de software overdragen.
+sync
+vol 94
+sync
+sync

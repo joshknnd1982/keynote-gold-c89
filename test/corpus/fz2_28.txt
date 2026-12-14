@@ -1,0 +1,6 @@
+say KS.PIF is located in the KEYNOTE directory. The design flaw affects all multimedia waveform playback, not just Keynote GOLD Multimedia. If you have not already done so, run the Keynote GOLD Multimedia installer and select Install. If this software is an upgrade from another product, you may only use it in conjunction with that upgraded product.
+sync
+say La cigüeña tocaba el saxofón detrás del palenque de paja.
+sync
+raw 40ea930a109a1c107fc9beff4591b20d
+sync

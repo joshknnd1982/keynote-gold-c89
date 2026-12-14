@@ -1,0 +1,13 @@
+lang 4
+say Buongiorno, come stai? Molto bene, grazie.
+sync
+say Il bambino mangia una mela nel giardino.
+sync
+say Sono le 15:45 del 25 dicembre 1999.
+sync
+say Costa 1.234,56 lire, è caro!
+sync
+say Dov'è la stazione? È vicino all'albergo.
+sync
+say Perché non vieni con noi al cinema stasera?
+sync

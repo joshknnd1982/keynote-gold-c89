@@ -1,0 +1,11 @@
+say Le cœur déçu mais l'âme plutôt naïve, Louÿs rêva de crapaüter.
+sync
+pitch 116
+say Als het welkomstscherm verschijnt, drukt u op U om te verwijderen. d) Als u het niet prettig vindt Eigendommen van KS.EXE te veranderen, kunt u ook KeySoft verwijderen en het opnieuw installeren terwijl u Keynote GOLD Multimedia gebruikt. Dit kan voorkomen als u een oude Keynote SSIL stuurprogramma versie hebt.
+raw 282cf624296739b0c7a4717d1b4380cb5503aea061c189fe5b560b1f4f109cb5f04a1e4693b50d
+rate 42
+sync
+rate -23
+lang 4
+sync
+sync

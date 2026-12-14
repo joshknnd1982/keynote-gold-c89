@@ -1,0 +1,13 @@
+lang 1
+say Hola, ¿cómo estás? Muy bien, gracias.
+sync
+say El niño comió una manzana en el jardín.
+sync
+say Son las 3:45 de la tarde del 25 de diciembre de 1999.
+sync
+say Cuesta 1.234,56 pesetas, ¡qué barato!
+sync
+say La señora Martínez vive en la calle Mayor, número 22.
+sync
+say ¿Dónde está la estación de ferrocarril?
+sync

@@ -1,0 +1,11 @@
+vol 79
+say Um die zuletzt gesicherten Dateien wiederherzustellen, kopieren Sie <DATEINAME>.BK1 über .INI.
+sync
+tone 256 3576
+lang 2
+lang 4
+rate 120
+sync
+rate 167
+sync
+sync

@@ -1,0 +1,5 @@
+rateparam 77
+sync
+rateparam 9
+sync
+sync

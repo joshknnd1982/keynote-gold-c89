@@ -1,0 +1,9 @@
+lang 2
+lang 5
+text [f35]
+text [v33]
+sync
+text [c50]
+sync
+pitch 88
+sync

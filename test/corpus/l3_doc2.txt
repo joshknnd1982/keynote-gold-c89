@@ -1,0 +1,3 @@
+lang 3
+say Um diese Informationen zu erhalten, starten Sie das Keynote GOLD Multimedia Ladeprogramm C:\WINDOWS\SYSTEM\KNGMML.EXE. Dies zeigt das Dialogfeld des Keynote GOLD Multimedia Ladeprogramms an, welches die Versions- und Seriennummer enthält. Um diese Informationen vorgelesen zu bekommen, klicken Sie auf den Speak Schalter. Um das Fenster zu minimieren, klicken Sie auf den OK Schalter. Um das Fenster zu verstecken, so daß es nicht in der Taskleiste oder beim Drücken von Alt-Tab auftaucht, klicken Sie auf den Hide Schalter. Um Keynote GOLD Multimedia zu entladen, klicken Sie den Unload Schalter, dann auf Yes in dem erscheinenden Dialogfeld.
+sync

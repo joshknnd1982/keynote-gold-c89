@@ -1,0 +1,20 @@
+lang 5
+pitch 45
+say Het meisje leest een boek in de tuin.
+sync
+pitch 60
+say Het meisje leest een boek in de tuin.
+sync
+pitch 80
+say Het meisje leest een boek in de tuin.
+sync
+pitch 101
+say Het meisje leest een boek in de tuin.
+sync
+pitch 126
+say Het meisje leest een boek in de tuin.
+sync
+pitch 200
+say Het meisje leest een boek in de tuin.
+sync
+pitch 80

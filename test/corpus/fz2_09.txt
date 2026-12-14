@@ -1,0 +1,5 @@
+say e) Optioneel: Als u het Windows opstartgeluid weer wil instellen, kiest u Configuratiescherm in de Hoofdgroep. Of waardeer JFW op naar de 3.00.83 versie of later. Dan start u KeySoft opnieuw. Hoe kunt u op dit product reageren?
+sync
+rate 213
+say ¿Cuántos años tienes? Tengo treinta y dos. La cigüeña tocaba el saxofón detrás del palenque de paja. El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón detrás del palenque de paja.
+sync

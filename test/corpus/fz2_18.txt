@@ -1,0 +1,11 @@
+say Durante l' installazione della Keynote GOLD Multimedia, la lingua predefinita viene impostata in base alla lingua usata da Windows. Per cambiare le lingue che la Keynote GOLD Multimedia carica in memoria, modificate il file KEYNOTE.INI nella directory Windows usando un editor di testo come Blocco Note. Per ripristinare il file di backup più recente, copiate <nomefile>.BK1 su <nomefile>.INI.
+sync
+rate -63
+sync
+pitch 56
+sync
+pitch 92
+sync
+raw 088627c43e0990fde2daa4783692cb6a228fe8faad2b0a182a42d162d8090a3ea46f6836060d
+say Le cœur déçu mais l'âme plutôt naïve, Louÿs rêva de crapaüter. À 9 h 30, 25 personnes arriveront.
+sync

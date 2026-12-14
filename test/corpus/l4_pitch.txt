@@ -1,0 +1,20 @@
+lang 4
+pitch 45
+say Il bambino mangia una mela nel giardino.
+sync
+pitch 60
+say Il bambino mangia una mela nel giardino.
+sync
+pitch 80
+say Il bambino mangia una mela nel giardino.
+sync
+pitch 101
+say Il bambino mangia una mela nel giardino.
+sync
+pitch 126
+say Il bambino mangia una mela nel giardino.
+sync
+pitch 200
+say Il bambino mangia una mela nel giardino.
+sync
+pitch 80

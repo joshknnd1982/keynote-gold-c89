@@ -1,0 +1,22 @@
+lang 4
+vol 127
+say Sono le 15:45 del 25 dicembre 1999.
+sync
+vol 100
+say Sono le 15:45 del 25 dicembre 1999.
+sync
+vol 64
+say Sono le 15:45 del 25 dicembre 1999.
+sync
+vol 20
+say Sono le 15:45 del 25 dicembre 1999.
+sync
+vol 1
+say Sono le 15:45 del 25 dicembre 1999.
+sync
+vol 0
+say Sono le 15:45 del 25 dicembre 1999.
+sync
+vol 127
+say Sono le 15:45 del 25 dicembre 1999.
+sync

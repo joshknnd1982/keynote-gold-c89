@@ -1,0 +1,3 @@
+lang 3
+say Die Keynote GOLD Multimedia Installationsdiskette 1 enthält drei Autorisierungsschlüssel, die es ermöglichen, die Software bis zu dreimal zu installieren. Wenn Keynote GOLD Multimedia auf einen anderen Computer übernommen werden soll, ist es wichtig, daß es zuerst deinstalliert wird, um den Schlüssel auf der Diskette wiederherzustellen, bevor es auf dem neuen Computer installiert wird. Das Installationsprogramm stellt eine Option zur Deinstallation von Keynote GOLD Multimedia zur Verfügung. Anleitung siehe unten.
+sync

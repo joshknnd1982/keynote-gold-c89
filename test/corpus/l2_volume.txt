@@ -1,0 +1,22 @@
+lang 2
+vol 127
+say Il est 15 h 45, le 25 décembre 1999.
+sync
+vol 100
+say Il est 15 h 45, le 25 décembre 1999.
+sync
+vol 64
+say Il est 15 h 45, le 25 décembre 1999.
+sync
+vol 20
+say Il est 15 h 45, le 25 décembre 1999.
+sync
+vol 1
+say Il est 15 h 45, le 25 décembre 1999.
+sync
+vol 0
+say Il est 15 h 45, le 25 décembre 1999.
+sync
+vol 127
+say Il est 15 h 45, le 25 décembre 1999.
+sync

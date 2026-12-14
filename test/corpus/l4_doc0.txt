@@ -1,0 +1,3 @@
+lang 4
+say PROBLEMA. Quando una parola viene pronunciata con il tasto Spelling Parola di JFW 2.0, a volte ci sono delle pause fino a qualche secondo tra il parlato di ogni lettera. CAUSA. Questo è un bug in JFW 2.0 che influisce sui sintetizzatori SSIL. E' stato corretto con JFW 3.0.
+sync

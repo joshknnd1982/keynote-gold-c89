@@ -1,0 +1,6 @@
+say First restart your computer in MS-DOS mode. If your original synthesizer is a Keynote SA, PC or VoiceCard, you must also make a change to KEYNOTE.INI in the JFW30 directory. up to SYSTEM.BK9, where SYSTEM.BK1 is the most recent backup and SYSTEM.BK2 the next most recent, etc.
+sync
+tone 300 1760
+say +1 770 732 8439 pdi_inc@compuserve.com Telesensory Corporation +1 800 286 8484 Henter-Joyce Inc. Opgelet: ASAW installeert de versie van het Keynote SSIL stuurprogramma dat er was toen uw kopie van ASAW uitkwam, maar u moet de meest recente versie van het Keynote SSIL stuurprogramma gebruiken zoals hierboven beschreven.
+sync
+sync

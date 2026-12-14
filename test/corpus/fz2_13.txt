@@ -1,0 +1,13 @@
+raw ccd67459d01b6c7b855330de020e67435c991f825ddc0d
+sync
+say LICENSE AGREEMENT AND COPYRIGHT =================================== License Agreement By installing the software, you acknowledge that you have read and understand this agreement and that you agree to be bound by its terms and conditions. The user can obtain further evaluation periods of fifteen minutes by restarting Windows. Copy KEYNOTE.DLL, KEYNOTE.INI and READ.ME from Keynote GOLD Multimedia Disk 1 to your screen reader directory. This appears to be a bug in JFW.
+sync
+vol 122
+lang 4
+sync
+say ALLGEMEINES a) Installieren Sie Keynote GOLD Multimedia, wie oben beschrieben. Keynote GOLD Multimedia sollte nun einwandfrei laufen.
+say ¿Cuántos años tienes? Tengo treinta y dos. La cigüeña tocaba el saxofón detrás del palenque de paja.
+sync
+say La cigüeña tocaba el saxofón detrás del palenque de paja.
+sync
+sync

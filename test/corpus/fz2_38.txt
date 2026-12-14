@@ -1,0 +1,8 @@
+say Le cœur déçu mais l'âme plutôt naïve, Louÿs rêva de crapaüter. Quel âge as-tu? J'ai trente-deux ans. Quel âge as-tu? J'ai trente-deux ans.
+vol 120
+sync
+vol 19
+sync
+say Keynote GOLD Multimedia algemeen Probleem. U kunt Keynote GOLD Multimedia met elke bekende schermlezer en toegankelijkheidssoftware combineren. Controleer of er een conflict is in de IRQ of DMA kanalen tussen de hardware en het stuurprogramma software die in de computer geïnstalleerd is.
+sync
+sync

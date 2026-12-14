@@ -1,0 +1,3 @@
+raw 0100 01ff 01e8 0205 0499 0500 05ff 1d41 1e42 1f
+say After bad parameters.
+sync

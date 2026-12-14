@@ -1,0 +1,7 @@
+say Of zie onze web site voor de laatste informatie over dit product (zie blz. Het is aan te bevelen deze instructies samen met de gebruikershandleiding van uw schermlezer of toegankelijkheidssoftware te gebruiken.
+tone 553 3910
+say This appears to be a bug in JFW. c) If your original synthesizer is a Keynote GOLD SA, Keynote GOLD PC or DECtalk synthesizer, locate the KeySoft shortcut on the Windows Desktop or locate the KS.EXE filename using Windows Explorer, right click on the shortcut or filename and select Properties.
+sync
+rate 49
+sync
+sync

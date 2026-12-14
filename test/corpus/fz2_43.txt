@@ -1,0 +1,4 @@
+rate 47
+pitch 65
+pitch 121
+sync

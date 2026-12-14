@@ -1,0 +1,10 @@
+text [g16]
+sync
+lang 2
+text [u22]
+say De JFW 3.00.75 uitgave is onvolledig voor Keynote GOLD Multimedia.
+sync
+raw d8655014592ff3c8dbc2bec1843568b44420863202bcc7a0790d
+pump 3
+stop
+sync

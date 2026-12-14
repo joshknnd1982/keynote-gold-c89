@@ -1,0 +1,8 @@
+lang 1
+say El veloz murciélago hindú comía feliz cardillo y kiwi. El veloz murciélago hindú comía feliz cardillo y kiwi.
+sync
+say ¿Cuántos años tienes? Tengo treinta y dos. Mañana a las 9:30 llegarán 25 personas. El veloz murciélago hindú comía feliz cardillo y kiwi.
+sync
+say c) Andernfalls installieren Sie JFW 2.0 neu, und wenn Sie nach der Sprachausgabe gefragt werden, geben Sie Keynote ein. Die Anzahl der auf Ihrer Festplatte vorhandenen Autorisierungsschlüssel und die Seriennummer Ihrer Software werden angezeigt. KS.PIF befindet sich im KEYNOTE Verzeichnis.
+sync
+sync

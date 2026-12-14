@@ -1,0 +1,16 @@
+lang 0
+rateparam 0
+say Please e-mail info@pulsedata.co.nz or visit http://www.pulsedata.co.nz today.
+sync
+rateparam 30
+say Please e-mail info@pulsedata.co.nz or visit http://www.pulsedata.co.nz today.
+sync
+rateparam 64
+say Please e-mail info@pulsedata.co.nz or visit http://www.pulsedata.co.nz today.
+sync
+rateparam 100
+say Please e-mail info@pulsedata.co.nz or visit http://www.pulsedata.co.nz today.
+sync
+rateparam 127
+say Please e-mail info@pulsedata.co.nz or visit http://www.pulsedata.co.nz today.
+sync

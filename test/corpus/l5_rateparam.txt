@@ -1,0 +1,16 @@
+lang 5
+rateparam 0
+say Waar is het station? Het is vlak bij het hotel.
+sync
+rateparam 30
+say Waar is het station? Het is vlak bij het hotel.
+sync
+rateparam 64
+say Waar is het station? Het is vlak bij het hotel.
+sync
+rateparam 100
+say Waar is het station? Het is vlak bij het hotel.
+sync
+rateparam 127
+say Waar is het station? Het is vlak bij het hotel.
+sync

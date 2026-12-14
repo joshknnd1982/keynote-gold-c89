@@ -1,0 +1,9 @@
+lang 3
+sync
+say El veloz murciélago hindú comía feliz cardillo y kiwi. ¿Cuántos años tienes? Tengo treinta y dos.
+sync
+rate 106
+sync
+say COME DARE UN RISCONTRO ========================= Se avete commenti o domande da fare su questo nuovo prodotto, ci piacerebbe sentirlo da voi. Dopo aver installato JFW 3.00.75 per lanciarlo con la Keynote GOLD Multimedia (scegliendo "Keynote Multi Media Software" durante l' installazione), JFW non trova la Keynote GOLD Multimedia e non si carica.
+sync
+sync

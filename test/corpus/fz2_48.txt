@@ -1,0 +1,5 @@
+tone 447 2236
+sync
+rateparam 118
+sync
+sync

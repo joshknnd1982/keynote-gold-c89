@@ -1,0 +1,16 @@
+say Hello there.
+lang 3
+say Guten Tag.
+lang 2
+say Bonjour.
+sync
+lang 1
+say Hola.
+lang 5
+say Hallo.
+lang 4
+say Ciao.
+sync
+lang 0
+say Done.
+sync

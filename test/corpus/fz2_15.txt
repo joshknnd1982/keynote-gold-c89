@@ -1,0 +1,7 @@
+rate 50
+sync
+tone 200 3072
+sync
+lang 3
+sync
+sync

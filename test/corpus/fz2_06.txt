@@ -1,0 +1,7 @@
+say We shall not be liable to you or to any other person or entity for any direct, indirect, incidental, special or consequential damages whatsoever. Nachdem der Wilkommensbildschirm erschienen ist, drücken Sie u zum Deinstallieren. GRUND: Dies scheint ein Fehler in JFW zu sein. Kopieren Sie KEYNOTE.DLL, KEYNOTE.INI und READ.ME von der Keynote GOLD Multimedia Diskette 1 in Ihr Screen Reader Verzeichnis.
+sync
+lang 2
+pitch 143
+sync
+say El veloz murciélago hindú comía feliz cardillo y kiwi. Mañana a las 9:30 llegarán 25 personas. La cigüeña tocaba el saxofón detrás del palenque de paja.
+sync

@@ -1,0 +1,13 @@
+say La cigüeña tocaba el saxofón detrás del palenque de paja.
+sync
+say Le cœur déçu mais l'âme plutôt naïve, Louÿs rêva de crapaüter. Portez ce vieux whisky au juge blond qui fume.
+sync
+pitch 80
+sync
+text [l12]
+say Om deze informatie te verkrijgen, gebruikt u het Keynote GOLD Multimedia laadprogramma, C:\WINDOWS\SYSTEM\KNGMML.EXE.
+sync
+say Portez ce vieux whisky au juge blond qui fume.
+lang 4
+sync
+sync

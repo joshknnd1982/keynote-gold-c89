@@ -1,0 +1,20 @@
+lang 3
+pitch 45
+say Die Straße ist naß und die Bäume sind grün.
+sync
+pitch 60
+say Die Straße ist naß und die Bäume sind grün.
+sync
+pitch 80
+say Die Straße ist naß und die Bäume sind grün.
+sync
+pitch 101
+say Die Straße ist naß und die Bäume sind grün.
+sync
+pitch 126
+say Die Straße ist naß und die Bäume sind grün.
+sync
+pitch 200
+say Die Straße ist naß und die Bäume sind grün.
+sync
+pitch 80

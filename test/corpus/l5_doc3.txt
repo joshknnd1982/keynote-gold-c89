@@ -1,0 +1,3 @@
+lang 5
+say Combinatiemogelijkheden: Is te combineren met schermlezers en andere toegankelijkheidssoftware die een van de volgende interfaces gebruiken:
+sync
