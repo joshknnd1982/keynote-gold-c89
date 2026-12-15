@@ -22,8 +22,9 @@ public final class EngineImpl extends Engine {
 		"50 is the engine's own 80 hertz. 100 is 320 hertz, 0 is 43 hertz. Android's own pitch setting is multiplied with it.");
 	public static final Setting INFLECTION_SETTING = Setting.number("inflection", "Inflection", 50, 0, 100,
 		"How much the pitch moves while speaking. 50 is the engine's own, 0 is flat.");
-	public static final Setting VOLUME = Setting.number("volume", "Volume", 100, 0, 100,
-		"Loudness of the engine. 100 is full.");
+	public static final Setting VOLUME = Setting.number("volume", "Volume", 100, 50, 100,
+		"Loudness of the engine. 100 is full. It cannot be set below 50, so that a screen reader is never left silent; "
+			+ "make speech quieter with the phone's own volume keys.");
 	public static final Setting HEAD_SIZE = Setting.choice("headsize", "Head size", "1",
 		new String[] {"1", "2", "3"}, new String[] {"1, the engine's own", "2", "3"},
 		"The size of the speaker's head: it shapes the sound of the voice.");
@@ -99,7 +100,10 @@ public final class EngineImpl extends Engine {
 	@Override
 	public void prepare(VoiceInfo voice, Prefs prefs) {
 		synchronized (lock) {
-			open();
+			long h = open();
+			// the volume is the user's (full by default) from the moment the engine is made
+			if (h != 0)
+				NativeEngine.setVolume(h, number(prefs, VOLUME));
 		}
 	}
 
