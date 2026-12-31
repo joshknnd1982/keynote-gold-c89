@@ -10,7 +10,8 @@ const int sdm_charset = SDM_UTF8;
 const int sdm_max_chunk = 0;             /* it streams, and makes its own pauses */
 const int sdm_gap_ms = 0;
 const int sdm_cut_at_marks = 0;
-const char *const sdm_names = "";
+const char *const sdm_names = "{}*_~^|\\";
+const int sdm_has_pitch = 1;
 static void *h;
 
 const SdmVoice *sdm_voices(int *n)
@@ -25,7 +26,7 @@ const SdmVoice *sdm_voices(int *n)
 enum { O_HEAD, O_EXCITATION, O_UNVOICED, O_PAUSE, O_ABBREV, O_PHRASE, O_GROUP, O_SPELL, O_RAW };
 SdmOption sdm_options[] = {
     SDM_NUMBER("HeadSize", "the size of the head", 1, 3, 1),
-    SDM_NUMBER("Excitation", "which voice source is used", 1, 7, 3),
+    SDM_NUMBER("Excitation", "which voice source is used; in this engine 1 sounds the same as 3", 1, 7, 3),
     SDM_NUMBER("UnvoicedVolume", "how loud the sounds without voice are, such as s and f", 0, 100, 50),
     SDM_NUMBER("LongestPause", "the longest pause between sentences, in milliseconds; 0 leaves them as they are", 0, 5000, 0),
     SDM_YES_NO("Abbreviations", "whether abbreviations are read in full", 1),
