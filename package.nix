@@ -47,11 +47,14 @@ stdenv.mkDerivation {
     for f in say voice-setup; do
       substitute linux/$f.sh $out/bin/keynote-gold-$f \
         --subst-var-by shell ${stdenv.shell} --subst-var out \
-        --subst-var-by coreutils ${coreutils} --subst-var-by pipewire ${pipewire} \
+        --subst-var-by coreutils ${coreutils} \
         --subst-var-by module keynote-gold --subst-var-by command keynote-gold \
         --subst-var-by title "Keynote Gold"
       chmod 755 $out/bin/keynote-gold-$f
     done
+    mkdir -p $out/share/applications
+    substitute linux/voice-setup.desktop $out/share/applications/keynote-gold-voice-setup.desktop \
+      --subst-var-by command keynote-gold --subst-var-by title "Keynote Gold"
     runHook postInstall
   '';
 

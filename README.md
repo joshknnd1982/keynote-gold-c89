@@ -263,6 +263,8 @@ Keynote Gold speaks on [Sona Linux](https://www.sonalinux.com) and NixOS (64-bit
    keynote-gold-voice-setup
    ```
 
+   Instead of the last command you can use the new menu entry, "Set up the Keynote Gold voice".
+
 3. Choose the voice in Sona Manager, Speech, or try it: `spd-say -o keynote-gold hello`
 
 `keynote-gold-voice-setup --remove` takes the voice out again.
