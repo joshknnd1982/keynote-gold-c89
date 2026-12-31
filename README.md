@@ -290,3 +290,7 @@ engineering and derivative works without written permission from Pulse Data.
 Before distributing this library, check what your jurisdiction allows (for
 example, interoperability or preservation exceptions) and obtain permission from
 the current rights holders where required.
+
+## License
+
+The code is free software under the [MIT License](LICENSE). The voice data built into it comes from the original program and is not covered by that license; [NOTICE](NOTICE) says more.
