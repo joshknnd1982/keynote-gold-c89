@@ -1,0 +1,14 @@
+The code in this repository is by Josh Kennedy and is under the MIT License, in the
+file LICENSE.
+
+That license does not cover what comes from others:
+
+- The engine data. It comes from the Keynote GOLD Multimedia demo of Pulse Data
+  International, with technology (c) 1997 Lernout & Hauspie. That demo's license
+  forbids reverse engineering and derivative works without written permission
+  from Pulse Data.
+- The folder sapi/. It is under the GNU General Public License, version 3 or any
+  later version; see sapi/COPYING and sapi/README.md.
+- Texts by other people among the test texts. They stay under their own terms.
+
+Programs and libraries built from this repository hold both the code and that data.
