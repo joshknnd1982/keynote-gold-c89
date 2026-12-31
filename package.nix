@@ -6,8 +6,8 @@
 #   bin/sd_keynote-gold               the Speech Dispatcher module (linux/)
 #   bin/keynote-gold-say       says a text without Speech Dispatcher
 #   bin/keynote-gold-voice-setup   adds the voice to your own Speech Dispatcher
-# A NixOS module can use passthru.speechdModules and the files under
-# libexec and etc instead.
+#   bin/keynote-gold-settings  the engine's own settings
+# nixos-module.nix adds the voice for everybody on a computer.
 #
 # License: this repository gives no license for the engine, which was rebuilt
 # from a commercial program or carries data from one (README.md), so the
@@ -44,7 +44,7 @@ stdenv.mkDerivation {
     mkdir -p $out/libexec/speech-dispatcher-modules
     ln -s $out/bin/sd_keynote-gold $out/libexec/speech-dispatcher-modules/sd_keynote-gold
     install -Dm644 linux/keynote-gold.conf $out/etc/speech-dispatcher/modules/keynote-gold.conf
-    for f in say voice-setup; do
+    for f in say settings voice-setup; do
       substitute linux/$f.sh $out/bin/keynote-gold-$f \
         --subst-var-by shell ${stdenv.shell} --subst-var out \
         --subst-var-by coreutils ${coreutils} \
