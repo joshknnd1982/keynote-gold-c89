@@ -254,12 +254,12 @@ in `CHANGELOG.md`.
 
 Keynote Gold speaks on [Sona Linux](https://www.sonalinux.com) and NixOS (64-bit PCs) through Speech Dispatcher, so Linda, Orca and Fenrir can use it.
 
-1. From the release named "Sona Linux and NixOS" on the [releases page](https://github.com/joshknnd1982/keynote-gold-c89/releases), download `keynote-gold-speechd-1.0.0-x86_64-linux.nix-closure.xz` and `keynote-gold-speechd-1.0.0-x86_64-linux.store-path.txt`.
+1. From the release named "Sona Linux and NixOS" on the [releases page](https://github.com/joshknnd1982/keynote-gold-c89/releases), download `keynote-gold-speechd-1.0.1-x86_64-linux.nix-closure.xz` and `keynote-gold-speechd-1.0.1-x86_64-linux.store-path.txt`.
 2. In a terminal, in the folder with both files:
 
    ```sh
-   xz -dc keynote-gold-speechd-1.0.0-x86_64-linux.nix-closure.xz | sudo nix-store --import
-   nix profile add $(cat keynote-gold-speechd-1.0.0-x86_64-linux.store-path.txt)
+   xz -dc keynote-gold-speechd-1.0.1-x86_64-linux.nix-closure.xz | sudo nix-store --import
+   nix profile add $(cat keynote-gold-speechd-1.0.1-x86_64-linux.store-path.txt)
    keynote-gold-voice-setup
    ```
 
